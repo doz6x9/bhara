@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Bhara.Core/Bhara.Core.csproj" />
+    <Project Path="src/Bhara/Bhara.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Bhara.Tests/Bhara.Tests.csproj" />
+  </Folder>
+</Solution>

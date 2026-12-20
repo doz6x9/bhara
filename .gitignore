@@ -1,0 +1,16 @@
+# Build output
+bin/
+obj/
+dist/
+*.user
+.vs/
+.idea/
+TestResults/
+
+# Landlord data: never commit tenant records, backups or NID/birth-certificate images
+*.xlsx
+*.xlsx.tmp
+backup/
+কাগজপত্র/
+bhara.log
+bhara.log.old
