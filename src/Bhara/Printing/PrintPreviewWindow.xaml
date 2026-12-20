@@ -4,7 +4,7 @@
         Width="960" Height="1000" MinWidth="700" MinHeight="500"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         FontFamily="{StaticResource AppFont}" FontSize="15"
-        Background="{StaticResource BackgroundBrush}">
+        Background="{DynamicResource WindowFallbackBrush}" Foreground="{DynamicResource TextBrush}">
     <Window.InputBindings>
         <KeyBinding Key="P" Modifiers="Control" Command="{x:Static ApplicationCommands.Print}" />
         <KeyBinding Key="Escape" Command="{x:Static ApplicationCommands.Close}" />
@@ -14,7 +14,7 @@
         <CommandBinding Command="{x:Static ApplicationCommands.Close}" Executed="OnClose" />
     </Window.CommandBindings>
     <DockPanel>
-        <Border DockPanel.Dock="Top" Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" Padding="16,10">
+        <Border DockPanel.Dock="Top" Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="16,10">
             <DockPanel>
                 <StackPanel Orientation="Horizontal">
                     <Button Content="প্রিন্ট করুন" Command="{x:Static ApplicationCommands.Print}" Padding="24,7" />
@@ -26,6 +26,6 @@
                 </StackPanel>
             </DockPanel>
         </Border>
-        <DocumentViewer x:Name="Viewer" Background="#E9ECEA" />
+        <DocumentViewer x:Name="Viewer" Background="{DynamicResource WindowFallbackBrush}" />
     </DockPanel>
 </Window>

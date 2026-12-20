@@ -5,13 +5,13 @@
         Width="1320" Height="860" MinWidth="1040" MinHeight="660"
         WindowStartupLocation="CenterScreen"
         FontFamily="{StaticResource AppFont}" FontSize="15"
-        Foreground="{StaticResource TextBrush}"
-        Background="{StaticResource NavBrush}"
+        Foreground="{DynamicResource TextBrush}"
+        Background="{DynamicResource WindowFallbackBrush}"
         UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
 
-    <!-- Our own title bar: the window can still be dragged, snapped and resized. -->
+    <!-- Our own title bar; the window still drags, snaps and resizes. Mica is switched on in Backdrop.cs. -->
     <WindowChrome.WindowChrome>
-        <WindowChrome CaptionHeight="64" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False" />
+        <WindowChrome CaptionHeight="48" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False" />
     </WindowChrome.WindowChrome>
 
     <Window.InputBindings>
@@ -22,120 +22,111 @@
 
     <Grid x:Name="Root">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="240" />
+            <ColumnDefinition Width="236" />
             <ColumnDefinition />
         </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="52" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
 
-        <!-- ================= Sidebar ================= -->
-        <DockPanel>
-            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="26,26,16,30">
-                <Border Width="42" Height="42" CornerRadius="14" Background="#FFFFFF" Opacity="0.95">
-                    <TextBlock Text="&#xE80F;" Style="{StaticResource Icon}" FontSize="20" Foreground="{StaticResource PrimaryBrush}" HorizontalAlignment="Center" />
-                </Border>
-                <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
-                    <TextBlock Text="ভাড়ার হিসাব" FontSize="20" FontWeight="Bold" Foreground="White" />
-                    <TextBlock Text="{Binding HouseName}" FontSize="13" Foreground="#BFE5E0" TextTrimming="CharacterEllipsis" MaxWidth="150" />
-                </StackPanel>
+        <!-- ============ Title row: app name ============ -->
+        <StackPanel Orientation="Horizontal" Margin="20,0,0,0" VerticalAlignment="Center">
+            <Border Width="26" Height="26" CornerRadius="6" Background="{DynamicResource TileBlueBrush}">
+                <TextBlock Text="&#xE80F;" Style="{StaticResource Icon}" FontSize="14" Foreground="{DynamicResource TileBlueIconBrush}" HorizontalAlignment="Center" />
+            </Border>
+            <TextBlock Text="ভাড়ার হিসাব" FontSize="14" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <!-- ============ Title row: ← ⟳ breadcrumb, search, window buttons ============ -->
+        <Grid Grid.Column="1" Margin="0,0,6,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Button Style="{StaticResource IconButton}" Content="&#xE72B;" Command="{Binding BackCommand}" IsEnabled="{Binding CanGoBack}"
+                        ToolTip="ফিরে যান (Alt+←)" AutomationProperties.Name="ফিরে যান" WindowChrome.IsHitTestVisibleInChrome="True" />
+                <Button Style="{StaticResource IconButton}" Content="&#xE72C;" Command="{Binding ReloadCommand}"
+                        ToolTip="আবার পড়ুন (F5)" AutomationProperties.Name="আবার পড়ুন" WindowChrome.IsHitTestVisibleInChrome="True" Margin="2,0,10,0" />
+                <TextBlock Text="{Binding SectionIcon}" Style="{StaticResource Icon}" FontSize="14" Foreground="{DynamicResource TileAmberIconBrush}" Margin="0,0,8,0" />
+                <TextBlock Text="{Binding Breadcrumb}" FontSize="14" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="420" />
             </StackPanel>
 
-            <!-- Backup card at the bottom of the sidebar -->
-            <Border DockPanel.Dock="Bottom" Margin="20,0,20,24" CornerRadius="20" Background="#33FFFFFF" Padding="18,18,18,20">
+            <TextBox x:Name="SearchBox" Grid.Column="2" Style="{StaticResource SearchBox}" Width="300" Height="34" VerticalAlignment="Center" Margin="0,0,14,0"
+                     Tag="ভাড়াটিয়া খুঁজুন" WindowChrome.IsHitTestVisibleInChrome="True" AutomationProperties.Name="ভাড়াটিয়া খুঁজুন"
+                     Text="{Binding GlobalSearch, UpdateSourceTrigger=PropertyChanged}">
+                <TextBox.InputBindings>
+                    <KeyBinding Key="Enter" Command="{Binding SearchCommand}" />
+                </TextBox.InputBindings>
+            </TextBox>
+
+            <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button Style="{StaticResource CaptionButton}" Content="&#xE921;" Click="OnMinimize" ToolTip="ছোট করুন" AutomationProperties.Name="ছোট করুন" WindowChrome.IsHitTestVisibleInChrome="True" />
+                <Button x:Name="MaxButton" Style="{StaticResource CaptionButton}" Content="&#xE922;" Click="OnMaximize" ToolTip="বড় করুন" AutomationProperties.Name="বড় করুন" WindowChrome.IsHitTestVisibleInChrome="True" />
+                <Button Style="{StaticResource CloseButton}" Content="&#xE8BB;" Click="OnClose" ToolTip="বন্ধ করুন" AutomationProperties.Name="প্রোগ্রাম বন্ধ করুন" WindowChrome.IsHitTestVisibleInChrome="True" />
+            </StackPanel>
+        </Grid>
+
+        <!-- ============ Sidebar ============ -->
+        <DockPanel Grid.Row="1">
+            <!-- Backup card at the bottom -->
+            <Border DockPanel.Dock="Bottom" Margin="14,0,14,16" CornerRadius="8" Background="{DynamicResource SideCardBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" Padding="14,12">
                 <StackPanel>
-                    <Grid Height="54" Margin="0,0,0,8">
-                        <Ellipse Width="54" Height="54" Fill="{StaticResource AccentBrush}" HorizontalAlignment="Right" Opacity="0.9" />
-                        <Ellipse Width="30" Height="30" Fill="#FFFFFF" HorizontalAlignment="Right" Margin="0,0,40,0" VerticalAlignment="Bottom" Opacity="0.55" />
-                        <TextBlock Text="&#xE753;" Style="{StaticResource Icon}" FontSize="26" Foreground="White" HorizontalAlignment="Left" />
-                    </Grid>
-                    <TextBlock Text="ব্যাকআপ নিন!" FontSize="17" FontWeight="Bold" Foreground="White" />
-                    <TextBlock Text="এক্সেল ফাইল আর সব কাগজপত্র একটি ZIP ফাইলে নিরাপদে রাখুন।" FontSize="13" Foreground="#DDF2EF" TextWrapping="Wrap" Margin="0,4,0,12" />
-                    <Button Content="ব্যাকআপ" Style="{StaticResource AccentButton}" Command="{Binding FullBackupCommand}" HorizontalAlignment="Left" Padding="20,6" FontSize="14" />
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE753;" Style="{StaticResource Icon}" FontSize="18" Foreground="{DynamicResource TileBlueIconBrush}" Margin="0,0,10,0" />
+                        <TextBlock Text="ব্যাকআপ নিন" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <TextBlock Text="এক্সেল ফাইল আর সব কাগজপত্র একটি ZIP ফাইলে।" Style="{StaticResource Muted}" FontSize="12.5" Margin="0,6,0,10" />
+                    <Button Content="ব্যাকআপ তৈরি করুন" Command="{Binding FullBackupCommand}" HorizontalAlignment="Stretch" FontSize="13.5" Padding="10,5" />
                 </StackPanel>
             </Border>
 
-            <StackPanel>
+            <StackPanel Margin="0,6,0,0">
+                <TextBlock Text="{Binding HouseName}" Style="{StaticResource Muted}" FontSize="12.5" Margin="26,0,16,8" TextTrimming="CharacterEllipsis" />
                 <Button Style="{StaticResource NavButton}" Tag="dashboard" Command="{Binding GoDashboardCommand}" AutomationProperties.Name="ড্যাশবোর্ড">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="&#xE80F;" Style="{StaticResource Icon}" Margin="0,0,14,0" />
+                        <TextBlock Text="&#xE80F;" Style="{StaticResource Icon}" Foreground="{DynamicResource TileAmberIconBrush}" Margin="0,0,14,0" />
                         <TextBlock Text="ড্যাশবোর্ড" />
                     </StackPanel>
                 </Button>
                 <Button Style="{StaticResource NavButton}" Tag="tenants" Command="{Binding GoTenantsCommand}" AutomationProperties.Name="ভাড়াটিয়া">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="&#xE716;" Style="{StaticResource Icon}" Margin="0,0,14,0" />
+                        <TextBlock Text="&#xE716;" Style="{StaticResource Icon}" Foreground="{DynamicResource TileBlueIconBrush}" Margin="0,0,14,0" />
                         <TextBlock Text="ভাড়াটিয়া" />
                     </StackPanel>
                 </Button>
                 <Button Style="{StaticResource NavButton}" Tag="records" Command="{Binding GoRecordsCommand}" AutomationProperties.Name="হিসাব">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="&#xE9F9;" Style="{StaticResource Icon}" Margin="0,0,14,0" />
+                        <TextBlock Text="&#xE9F9;" Style="{StaticResource Icon}" Foreground="{DynamicResource TileGreenIconBrush}" Margin="0,0,14,0" />
                         <TextBlock Text="হিসাব" />
                     </StackPanel>
                 </Button>
+                <Border Height="1" Background="{DynamicResource BorderBrush}" Margin="20,10" />
                 <Button Style="{StaticResource NavButton}" Tag="settings" Command="{Binding GoSettingsCommand}" AutomationProperties.Name="সেটিংস">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="&#xE713;" Style="{StaticResource Icon}" Margin="0,0,14,0" />
+                        <TextBlock Text="&#xE713;" Style="{StaticResource Icon}" Foreground="{DynamicResource MutedBrush}" Margin="0,0,14,0" />
                         <TextBlock Text="সেটিংস" />
                     </StackPanel>
                 </Button>
             </StackPanel>
         </DockPanel>
 
-        <!-- ================= Main panel ================= -->
-        <Border Grid.Column="1" Background="{StaticResource BackgroundBrush}" CornerRadius="30" Margin="0,12,12,12">
+        <!-- ============ Main panel ============ -->
+        <Border Grid.Row="1" Grid.Column="1" Background="{DynamicResource BackgroundBrush}" CornerRadius="10" Margin="0,0,8,8"
+                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
             <DockPanel>
-                <!-- Top bar (also the window's drag area) -->
-                <Grid DockPanel.Dock="Top" Height="64" Margin="32,8,14,0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition />
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <TextBox x:Name="SearchBox" Style="{StaticResource SearchBox}" Width="320" Height="42" VerticalAlignment="Center"
-                             Tag="ভাড়াটিয়া খুঁজুন (নাম, ফোন, ফ্ল্যাট)…" WindowChrome.IsHitTestVisibleInChrome="True"
-                             Text="{Binding GlobalSearch, UpdateSourceTrigger=PropertyChanged}">
-                        <TextBox.InputBindings>
-                            <KeyBinding Key="Enter" Command="{Binding SearchCommand}" />
-                        </TextBox.InputBindings>
-                    </TextBox>
-
-                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,18,0">
-                        <Border Background="White" CornerRadius="16" Padding="12,5" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Margin="0,0,16,0">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="&#xE787;" Style="{StaticResource Icon}" FontSize="13" Foreground="{StaticResource MutedBrush}" Margin="0,0,8,0" />
-                                <TextBlock Text="{Binding TodayText}" FontSize="13.5" Foreground="{StaticResource TextBrush}" />
-                            </StackPanel>
-                        </Border>
-                        <TextBlock Text="{Binding LandlordName}" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,10,0" />
-                        <ContentControl Content="{Binding LandlordAvatar}" ContentTemplate="{StaticResource Avatar}" Focusable="False" />
-                    </StackPanel>
-
-                    <!-- Window buttons -->
-                    <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Top" Margin="0,4,0,0">
-                        <Button Style="{StaticResource IconButton}" Content="&#xE921;" Click="OnMinimize" ToolTip="ছোট করুন" AutomationProperties.Name="ছোট করুন" WindowChrome.IsHitTestVisibleInChrome="True" FontSize="11" />
-                        <Button x:Name="MaxButton" Style="{StaticResource IconButton}" Content="&#xE922;" Click="OnMaximize" ToolTip="বড় করুন" WindowChrome.IsHitTestVisibleInChrome="True" FontSize="11" />
-                        <Button Style="{StaticResource CloseButton}" Content="&#xE8BB;" Click="OnClose" ToolTip="বন্ধ করুন" AutomationProperties.Name="প্রোগ্রাম বন্ধ করুন" WindowChrome.IsHitTestVisibleInChrome="True" FontSize="11" />
-                    </StackPanel>
+                <!-- Status line, like "13 items" -->
+                <Grid DockPanel.Dock="Bottom" Margin="24,4,20,10">
+                    <TextBlock Text="{Binding Status}" FontSize="12.5" Foreground="{DynamicResource MutedBrush}" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="{Binding FileInfo}" FontSize="11.5" Foreground="{DynamicResource MutedBrush}" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" MaxWidth="420" Opacity="0.8" />
                 </Grid>
 
-                <!-- Status line -->
-                <DockPanel DockPanel.Dock="Bottom" Margin="34,0,28,10">
-                    <TextBlock DockPanel.Dock="Right" Text="{Binding FileInfo}" FontSize="12" Foreground="{StaticResource MutedBrush}" TextTrimming="CharacterEllipsis" MaxWidth="560" />
-                    <TextBlock Text="{Binding Status}" FontSize="13" Foreground="{StaticResource PrimaryDarkBrush}" TextTrimming="CharacterEllipsis" />
-                </DockPanel>
-
-                <!-- Current screen -->
                 <ScrollViewer x:Name="PageScroller" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <StackPanel Margin="32,6,30,24" MaxWidth="1320">
-                        <Button Style="{StaticResource LinkButton}" Command="{Binding BackCommand}" HorizontalAlignment="Left" Margin="0,0,0,10" AutomationProperties.Name="ফিরে যান"
-                                Visibility="{Binding CanGoBack, Converter={StaticResource BoolToVis}}">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="&#xE72B;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,8,0" />
-                                <TextBlock Text="ফিরে যান" FontSize="14" />
-                            </StackPanel>
-                        </Button>
-                        <ContentControl Content="{Binding CurrentPage}" Focusable="False" />
-                    </StackPanel>
+                    <ContentControl Content="{Binding CurrentPage}" Focusable="False" Margin="28,22,26,16" MaxWidth="1320" />
                 </ScrollViewer>
             </DockPanel>
         </Border>

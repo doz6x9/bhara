@@ -22,6 +22,7 @@ public partial class PrintPreviewWindow : Window
     private PrintPreviewWindow(string title, Func<bool, IDocumentPaginatorSource> build, string? optionLabel)
     {
         InitializeComponent();
+        Backdrop.Apply(this);   // dark or light window frame, matching Windows
         _title = title;
         _build = build;
         Title = title;

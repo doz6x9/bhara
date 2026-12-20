@@ -1,0 +1,59 @@
+<!-- Light mode colours (Windows 11 Fluent). Colors.Dark.xaml has the same keys. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Window and surfaces -->
+    <SolidColorBrush x:Key="WindowFallbackBrush" Color="#E9EEF5" />   <!-- used where Mica isn't available (Windows 10) -->
+    <SolidColorBrush x:Key="BackgroundBrush" Color="#F0F9FAFC" />       <!-- main panel, slightly see-through over Mica -->
+    <SolidColorBrush x:Key="CardBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="PopupBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="BorderBrush" Color="#E3E7EE" />
+    <SolidColorBrush x:Key="InputBorderBrush" Color="#D4DAE3" />
+    <SolidColorBrush x:Key="InputBackgroundBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="HoverBrush" Color="#0A000000" />
+    <SolidColorBrush x:Key="SubtleBrush" Color="#F4F6F9" />
+
+    <!-- Text -->
+    <SolidColorBrush x:Key="TextBrush" Color="#1B1C1F" />
+    <SolidColorBrush x:Key="MutedBrush" Color="#5F6875" />
+
+    <!-- Sidebar -->
+    <SolidColorBrush x:Key="NavTextBrush" Color="#1B1C1F" />
+    <SolidColorBrush x:Key="NavHoverBrush" Color="#0F000000" />
+    <SolidColorBrush x:Key="NavSelectedBrush" Color="#B3FFFFFF" />
+    <SolidColorBrush x:Key="SideCardBrush" Color="#99FFFFFF" />
+
+    <!-- Accent (Windows blue) -->
+    <SolidColorBrush x:Key="PrimaryBrush" Color="#0F6CBD" />
+    <SolidColorBrush x:Key="PrimaryDarkBrush" Color="#0A4F8C" />
+    <SolidColorBrush x:Key="PrimaryLightBrush" Color="#E3EEF9" />
+    <SolidColorBrush x:Key="OnPrimaryBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="ChartBarBrush" Color="#CFE1F4" />
+
+    <!-- Status -->
+    <SolidColorBrush x:Key="SuccessBrush" Color="#107C41" />
+    <SolidColorBrush x:Key="DangerBrush" Color="#C42B1C" />
+    <SolidColorBrush x:Key="WarningBrush" Color="#8A5A00" />
+    <SolidColorBrush x:Key="WarningBackBrush" Color="#FFF4CE" />
+    <SolidColorBrush x:Key="WarningBorderBrush" Color="#F1DD9C" />
+    <SolidColorBrush x:Key="DangerBackBrush" Color="#FDE7E9" />
+    <SolidColorBrush x:Key="InfoBackBrush" Color="#EAF2FB" />
+    <SolidColorBrush x:Key="InfoBorderBrush" Color="#C9DDF3" />
+    <SolidColorBrush x:Key="PaidBackBrush" Color="#DFF6DD" />
+    <SolidColorBrush x:Key="PaidForeBrush" Color="#0E6B37" />
+    <SolidColorBrush x:Key="PartialBackBrush" Color="#FFF4CE" />
+    <SolidColorBrush x:Key="PartialForeBrush" Color="#7A5200" />
+    <SolidColorBrush x:Key="UnpaidBackBrush" Color="#FDE7E9" />
+    <SolidColorBrush x:Key="UnpaidForeBrush" Color="#A4262C" />
+
+    <!-- Coloured icon tiles, like the folders in File Explorer -->
+    <SolidColorBrush x:Key="TileBlueBrush" Color="#DCEBFB" />
+    <SolidColorBrush x:Key="TileBlueIconBrush" Color="#1A73D9" />
+    <SolidColorBrush x:Key="TileGreenBrush" Color="#DDF3E4" />
+    <SolidColorBrush x:Key="TileGreenIconBrush" Color="#16893F" />
+    <SolidColorBrush x:Key="TileRedBrush" Color="#FCE3E3" />
+    <SolidColorBrush x:Key="TileRedIconBrush" Color="#D13438" />
+    <SolidColorBrush x:Key="TileAmberBrush" Color="#FFF0CF" />
+    <SolidColorBrush x:Key="TileAmberIconBrush" Color="#C77C00" />
+    <SolidColorBrush x:Key="TileVioletBrush" Color="#ECE4FB" />
+    <SolidColorBrush x:Key="TileVioletIconBrush" Color="#7A4CC6" />
+</ResourceDictionary>

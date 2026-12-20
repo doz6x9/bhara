@@ -1,11 +1,15 @@
 using System.ComponentModel;
+using System.Runtime.InteropServices;
 using System.Windows;
+using System.Windows.Interop;
 using Bhara.ViewModels;
 
 namespace Bhara;
 
 public partial class MainWindow : Window
 {
+    private const int WmSettingChange = 0x001A;
+
     public MainWindow()
     {
         InitializeComponent();
@@ -23,12 +27,18 @@ public partial class MainWindow : Window
             };
         };
         StateChanged += (_, _) => UpdateMaximized();
+        SourceInitialized += (_, _) => HwndSource.FromHwnd(new WindowInteropHelper(this).Handle)?.AddHook(WndProc);
     }
 
-    /// <summary>
-    /// With our own title bar, a maximised window would spill a few pixels past the screen edge,
-    /// so pad it by the resize border while maximised.
-    /// </summary>
+    /// <summary>Windows broadcasts WM_SETTINGCHANGE "ImmersiveColorSet" when light/dark mode is switched.</summary>
+    private IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
+    {
+        if (msg == WmSettingChange && lParam != IntPtr.Zero && Marshal.PtrToStringUni(lParam) == "ImmersiveColorSet")
+            Dispatcher.BeginInvoke(ThemeManager.Refresh);
+        return IntPtr.Zero;
+    }
+
+    /// <summary>With our own title bar a maximised window would spill past the screen edge, so pad it while maximised.</summary>
     private void UpdateMaximized()
     {
         var max = WindowState == WindowState.Maximized;

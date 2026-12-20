@@ -30,7 +30,7 @@
                                 <DataTemplate>
                                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                         <ContentControl Content="{Binding}" ContentTemplate="{StaticResource Avatar}" Focusable="False" Margin="0,0,12,0" />
-                                        <Button Style="{StaticResource LinkButton}" Foreground="{StaticResource TextBrush}" VerticalAlignment="Center" AutomationProperties.Name="{Binding Name}"
+                                        <Button Style="{StaticResource LinkButton}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" AutomationProperties.Name="{Binding Name}"
                                                 Command="{Binding DataContext.OpenCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                 CommandParameter="{Binding}">
                                             <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />

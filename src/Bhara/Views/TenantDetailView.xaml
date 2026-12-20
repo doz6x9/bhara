@@ -12,8 +12,8 @@
             <StackPanel>
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="{Binding Name}" Style="{StaticResource PageTitle}" />
-                    <Border CornerRadius="10" Padding="10,2" Margin="12,0,0,0" VerticalAlignment="Center" Background="{StaticResource PrimaryLightBrush}">
-                        <TextBlock Text="{Binding StatusLabel}" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource PrimaryDarkBrush}" />
+                    <Border CornerRadius="10" Padding="10,2" Margin="12,0,0,0" VerticalAlignment="Center" Background="{DynamicResource PrimaryLightBrush}">
+                        <TextBlock Text="{Binding StatusLabel}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryDarkBrush}" />
                     </Border>
                 </StackPanel>
                 <TextBlock Text="{Binding Subtitle}" Style="{StaticResource Muted}" Margin="0,4,0,0" />
@@ -61,13 +61,13 @@
                 <Border Style="{StaticResource Card}">
                     <StackPanel>
                         <TextBlock Text="মোট জমা" Style="{StaticResource Muted}" />
-                        <TextBlock Text="{Binding TotalPaid}" Style="{StaticResource CardValue}" Foreground="{StaticResource SuccessBrush}" />
+                        <TextBlock Text="{Binding TotalPaid}" Style="{StaticResource CardValue}" Foreground="{DynamicResource SuccessBrush}" />
                     </StackPanel>
                 </Border>
                 <Border Style="{StaticResource Card}">
                     <StackPanel>
                         <TextBlock Text="মোট বকেয়া (এই মাস পর্যন্ত)" Style="{StaticResource Muted}" />
-                        <TextBlock Text="{Binding Balance}" Style="{StaticResource CardValue}" Foreground="{StaticResource DangerBrush}" />
+                        <TextBlock Text="{Binding Balance}" Style="{StaticResource CardValue}" Foreground="{DynamicResource DangerBrush}" />
                     </StackPanel>
                 </Border>
             </StackPanel>
@@ -91,11 +91,11 @@
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <Border Width="220" Margin="0,0,12,12" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="8" Background="#FAFBFA" Padding="10">
+                            <Border Width="220" Margin="0,0,12,12" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="8" Background="{DynamicResource SubtleBrush}" Padding="10">
                                 <StackPanel>
-                                    <Border Height="140" Background="White" CornerRadius="4" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+                                    <Border Height="140" Background="{DynamicResource CardBrush}" CornerRadius="6" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
                                         <Grid>
-                                            <TextBlock Text="PDF" FontSize="28" FontWeight="Bold" Foreground="#C9D3CE" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                            <TextBlock Text="PDF" FontSize="28" FontWeight="Bold" Foreground="{DynamicResource InputBorderBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"
                                                        Visibility="{Binding IsPdf, Converter={StaticResource BoolToVis}}" />
                                             <Image Source="{Binding Thumbnail}" Stretch="Uniform" Margin="4" />
                                         </Grid>

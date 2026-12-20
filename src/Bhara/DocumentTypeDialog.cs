@@ -21,6 +21,8 @@ public static class DocumentTypeDialog
             FontSize = 15,
             ShowInTaskbar = false,
         };
+        window.SetResourceReference(Window.ForegroundProperty, "TextBrush");
+        Backdrop.Apply(window);
 
         var panel = new StackPanel { Margin = new Thickness(24), MinWidth = 340 };
         panel.Children.Add(new TextBlock

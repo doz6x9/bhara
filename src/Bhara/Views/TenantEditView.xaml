@@ -12,7 +12,7 @@
             <ColumnDefinition Width="0" />
         </Grid.ColumnDefinitions>
     <StackPanel>
-        <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitle}" Margin="0,0,0,18" />
+        <TextBlock Text="{Binding Heading}" Style="{StaticResource PageTitle}" Margin="0,0,0,18" />
 
         <Border Style="{StaticResource Card}">
             <Grid>
@@ -92,7 +92,7 @@
                                 <TextBlock VerticalAlignment="Center">
                                     <Run Text="{Binding TypeLabel, Mode=OneWay}" FontWeight="SemiBold" />
                                     <Run Text=" — " />
-                                    <Run Text="{Binding FileName, Mode=OneWay}" Foreground="{StaticResource MutedBrush}" />
+                                    <Run Text="{Binding FileName, Mode=OneWay}" Foreground="{DynamicResource MutedBrush}" />
                                 </TextBlock>
                             </DockPanel>
                         </DataTemplate>

@@ -7,7 +7,7 @@
     <StackPanel MaxWidth="980" HorizontalAlignment="Left">
         <TextBlock Text="সেটিংস" Style="{StaticResource PageTitle}" Margin="0,0,0,14" />
 
-        <Border Style="{StaticResource Card}" Background="{StaticResource PrimaryLightBrush}" BorderBrush="#BFDCCF"
+        <Border Style="{StaticResource Card}" Background="{DynamicResource PrimaryLightBrush}" BorderBrush="{DynamicResource InfoBorderBrush}"
                 Visibility="{Binding FirstRun, Converter={StaticResource BoolToVis}}">
             <TextBlock TextWrapping="Wrap" FontSize="16">
                 স্বাগতম! প্রথমে আপনার নাম, ফোন আর বাড়ির ঠিকানা দিন। এগুলো রসিদ ও চুক্তিপত্রে ছাপা হবে।
@@ -52,7 +52,7 @@
                 </TextBlock>
                 <TextBox Text="{Binding ContractText, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource MultiLineBox}" Height="340" FontSize="15" />
                 <TextBlock Text="ব্যবহারযোগ্য শব্দ:" Style="{StaticResource FieldLabel}" />
-                <TextBox Text="{Binding Placeholders, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0" Background="Transparent" FontSize="14" Foreground="{StaticResource PrimaryDarkBrush}" />
+                <TextBox Text="{Binding Placeholders, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0" Background="Transparent" FontSize="14" Foreground="{DynamicResource PrimaryDarkBrush}" />
             </StackPanel>
         </Border>
 

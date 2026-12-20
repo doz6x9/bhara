@@ -53,7 +53,9 @@ public sealed partial class DashboardViewModel(AppServices services) : PageBase(
         var book = Book;
         MonthLabel = Bangla.Month(Month);
         var landlord = book.Settings.LandlordName;
-        Greeting = string.IsNullOrWhiteSpace(landlord) ? "স্বাগতম!" : $"স্বাগতম, {landlord}!";
+        var today = DateTime.Today;
+        var todayText = $"আজ {Bangla.ToBanglaDigits(today.Day)} {Bangla.MonthName(today.Month)} {Bangla.ToBanglaDigits(today.Year)}";
+        Greeting = (string.IsNullOrWhiteSpace(landlord) ? "স্বাগতম!" : $"স্বাগতম, {landlord}!") + "  ·  " + todayText;
 
         var rows = book.Tenants
             .Where(t => t.Status == TenantStatus.Active ? YearMonth.From(t.Start) <= Month : RentCalculator.IsBillable(t, Month))
@@ -92,7 +94,7 @@ public sealed partial class DashboardViewModel(AppServices services) : PageBase(
 
         var owing = rows.Where(r => r.due > 0).ToList();
         HasDue = owing.Count > 0;
-        DueHeadline = HasDue ? "ভাড়া বাকি আছে!" : "সবার ভাড়া পরিশোধিত!";
+        DueHeadline = HasDue ? "ভাড়া বাকি আছে।" : "সবার ভাড়া পরিশোধিত।";
         DueDetail = HasDue
             ? $"{MonthLabel}-এ {Bangla.ToBanglaDigits(owing.Count)} জনের কাছে মোট {Bangla.Money(dueSum)} পাওনা।"
             : $"{MonthLabel}-এর সব ভাড়া আদায় হয়েছে।";

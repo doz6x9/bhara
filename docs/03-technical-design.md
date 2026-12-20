@@ -202,8 +202,9 @@ It runs in the background with a progress bar. The zip is written to a `.tmp` na
 ### 7.1 Window
 
 - **Main window:** title "ভাড়ার হিসাব — {বাড়ির নাম}", minimum size 1000×650, and it remembers its size and position.
-- **Look:** a teal frame with a large rounded light panel; the selected menu item takes the panel's colour so it flows into it. Pill-shaped buttons, rounded inputs and cards, coloured initial avatars for tenants, status pills, icons from the Windows icon font (Segoe Fluent Icons / Segoe MDL2 Assets). All colours, shapes and fonts live in `Resources/Theme.xaml`, so the look can change without touching any logic.
-- **Title bar:** drawn by the app (`WindowChrome`), with its own minimise, maximise and close buttons; the window still drags, snaps and resizes normally. The top bar holds a tenant search (Ctrl+F, Enter opens the matching tenants), today's date and the landlord's avatar.
+- **Look:** Windows 11 Fluent, like File Explorer: Mica glass behind the window (a plain colour on Windows 10), a light rounded content panel, colourful icons, a breadcrumb title row. Colours live in Resources/Colors.Light.xaml and Colors.Dark.xaml; styles in Resources/Theme.xaml.
+- **Light/dark:** follows Windows' own app mode setting and switches live when it changes (ThemeManager listens for WM_SETTINGCHANGE "ImmersiveColorSet").
+- **Title bar:** drawn by the app (WindowChrome), with ← ⟳, breadcrumb, tenant search (Ctrl+F) and its own window buttons; dragging, snapping and resizing still work.
 - **Dashboard extras:** a bar chart of the money collected in each of the last 12 months (click a bar to open that month), a highlight card for what is still owed, and the five most recent payments.
 - **Left menu:** ড্যাশবোর্ড, ভাড়াটিয়া, হিসাব, সেটিংস, plus a "ব্যাকআপ নিন" card that makes the full backup.
 - **Content area:** the current screen. Back navigation works with the **Alt+←** key and a "← ফিরে যান" (go back) button.

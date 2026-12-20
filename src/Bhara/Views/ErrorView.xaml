@@ -2,8 +2,8 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <StackPanel MaxWidth="820" HorizontalAlignment="Left">
-        <TextBlock Text="এক্সেল ফাইলে সমস্যা" Style="{StaticResource PageTitle}" Foreground="{StaticResource DangerBrush}" Margin="0,0,0,14" />
-        <Border Style="{StaticResource Card}" Background="{StaticResource DangerBackBrush}" BorderBrush="#EBC6C3">
+        <TextBlock Text="এক্সেল ফাইলে সমস্যা" Style="{StaticResource PageTitle}" Foreground="{DynamicResource DangerBrush}" Margin="0,0,0,14" />
+        <Border Style="{StaticResource Card}" Background="{DynamicResource DangerBackBrush}" BorderBrush="{DynamicResource BorderBrush}">
             <TextBlock Text="{Binding Message}" TextWrapping="Wrap" FontSize="16" />
         </Border>
         <Border Style="{StaticResource Card}">

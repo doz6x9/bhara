@@ -10,9 +10,9 @@
         <Border Style="{StaticResource Card}">
             <StackPanel>
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
-                    <TextBlock Text="মাস:" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{StaticResource MutedBrush}" />
+                    <TextBlock Text="মাস:" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{DynamicResource MutedBrush}" />
                     <ComboBox ItemsSource="{Binding MonthOptions}" SelectedItem="{Binding SelectedMonth}" Width="200" MaxDropDownHeight="420" />
-                    <TextBlock Text="ভাড়াটিয়া:" VerticalAlignment="Center" Margin="20,0,8,0" Foreground="{StaticResource MutedBrush}" />
+                    <TextBlock Text="ভাড়াটিয়া:" VerticalAlignment="Center" Margin="20,0,8,0" Foreground="{DynamicResource MutedBrush}" />
                     <ComboBox ItemsSource="{Binding TenantOptions}" SelectedItem="{Binding SelectedTenant}" Width="260" MaxDropDownHeight="420" />
                 </StackPanel>
 
@@ -43,7 +43,7 @@
                 <TextBlock Text="এই বাছাইয়ে কোনো জমা নেই।" Style="{StaticResource Muted}" Margin="0,8"
                            Visibility="{Binding HasRows, Converter={StaticResource BoolToVis}, ConverterParameter=not}" />
 
-                <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Margin="0,10,0,0" Padding="0,10,0,0">
+                <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Margin="0,10,0,0" Padding="0,10,0,0">
                     <DockPanel>
                         <TextBlock Text="{Binding Count}" Style="{StaticResource Muted}" VerticalAlignment="Center" />
                         <TextBlock HorizontalAlignment="Right" FontSize="18" FontWeight="SemiBold">

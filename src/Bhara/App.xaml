@@ -7,6 +7,8 @@
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
+                <!-- Index 0 is the colour set; ThemeManager swaps it between Colors.Light and Colors.Dark. -->
+                <ResourceDictionary Source="Resources/Colors.Light.xaml" />
                 <ResourceDictionary Source="Resources/Theme.xaml" />
             </ResourceDictionary.MergedDictionaries>
 

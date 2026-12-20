@@ -13,13 +13,14 @@ An offline Windows app for a landlord to keep tenant and rent records **in Bangl
 
 ## Screenshots
 
-Sample data, not real tenants.
+Sample data, not real tenants. The app follows Windows' light or dark mode.
 
 | | |
 |---|---|
 | ![Dashboard](docs/screenshots/01-dashboard.png) **ড্যাশবোর্ড**: who paid this month | ![Tenant](docs/screenshots/03-tenant-details.png) **ভাড়াটিয়ার বিবরণ**: details, documents, history |
 | ![Payment](docs/screenshots/05-record-payment.png) **টাকা জমা**: record a payment | ![Receipt](docs/screenshots/08-receipt-preview.png) **রসিদ**: two-copy A4 receipt |
 | ![Contract](docs/screenshots/09-contract-preview.png) **চুক্তিপত্র**: filled-in contract | ![Records](docs/screenshots/06-records.png) **হিসাব**: all payments |
+| ![Dark mode](docs/screenshots/01-dashboard-dark.png) **Dark mode** | |
 
 ## Status
 

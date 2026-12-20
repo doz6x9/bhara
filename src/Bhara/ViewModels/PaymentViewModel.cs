@@ -17,6 +17,7 @@ public sealed partial class PaymentViewModel(AppServices services, string tenant
     private bool _userTypedAmount;
 
     public override string Section => "dashboard";
+    public override string Title => "টাকা জমা";
     protected override IReadOnlySet<string> TrackedFields => Fields;
 
     [ObservableProperty] private string tenantLabel = "";

@@ -24,10 +24,11 @@ public sealed partial class TenantEditViewModel(AppServices services, string? te
     };
 
     public override string Section => "tenants";
+    public override string Title => IsNew ? "নতুন ভাড়াটিয়া" : $"{Name} — সম্পাদনা";
     protected override IReadOnlySet<string> TrackedFields => Fields;
 
     public bool IsNew => tenantId is null;
-    public string Title => IsNew ? "নতুন ভাড়াটিয়া" : "তথ্য সম্পাদনা";
+    public string Heading => IsNew ? "নতুন ভাড়াটিয়া" : "তথ্য সম্পাদনা";
 
     [ObservableProperty] private string name = "";
     [ObservableProperty] private string fatherName = "";

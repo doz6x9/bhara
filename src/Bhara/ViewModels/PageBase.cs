@@ -18,6 +18,9 @@ public abstract class PageBase(AppServices services) : ObservableObject
     /// <summary>Which left-menu item is highlighted: dashboard, tenants, records or settings.</summary>
     public abstract string Section { get; }
 
+    /// <summary>The last part of the breadcrumb, e.g. a tenant's name. Empty for the section's own page.</summary>
+    public virtual string Title => "";
+
     /// <summary>True when a form has typed but unsaved changes.</summary>
     public bool IsDirty
     {

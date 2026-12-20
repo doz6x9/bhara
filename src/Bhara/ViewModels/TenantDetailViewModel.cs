@@ -31,6 +31,7 @@ public sealed partial class TenantDetailViewModel(AppServices services, string t
     private Tenant? _tenant;
 
     public override string Section => "tenants";
+    public override string Title => Name;
     public string TenantId { get; } = tenantId;
 
     [ObservableProperty] private string name = "";

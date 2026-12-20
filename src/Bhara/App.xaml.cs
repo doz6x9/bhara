@@ -28,6 +28,7 @@ public partial class App : Application
         ListenForActivation();
 
         SetCulture();
+        ThemeManager.Init();   // light or dark, as set in Windows
 
         var paths = AppPaths.ForExe();
         if (!paths.CanWrite())
@@ -49,6 +50,9 @@ public partial class App : Application
         var services = new AppServices(paths);
         var main = new MainViewModel(services);
         var window = new MainWindow { DataContext = main };
+        Backdrop.SetUseMica(window, true);
+        Backdrop.Apply(window);
+        ThemeManager.Changed += main.OnThemeChanged;
         MainWindow = window;
         ShutdownMode = ShutdownMode.OnMainWindowClose;
         window.Show();

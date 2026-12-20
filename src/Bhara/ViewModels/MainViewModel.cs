@@ -26,6 +26,40 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty] private string landlordName = "";
     [ObservableProperty] private Avatar landlordAvatar = Avatar.For("landlord", "?");
     [ObservableProperty] private bool isBackingUp;
+    [ObservableProperty] private string breadcrumb = "";
+    [ObservableProperty] private string sectionIcon = "";
+
+    private static string SectionLabel(string section) => section switch
+    {
+        "dashboard" => "ড্যাশবোর্ড",
+        "tenants" => "ভাড়াটিয়া",
+        "records" => "হিসাব",
+        "settings" => "সেটিংস",
+        _ => "ভাড়ার হিসাব",
+    };
+
+    private static string SectionGlyph(string section) => section switch
+    {
+        "tenants" => "",
+        "records" => "",
+        "settings" => "",
+        _ => "",
+    };
+
+    private void UpdateBreadcrumb()
+    {
+        var label = SectionLabel(Section);
+        var title = CurrentPage?.Title ?? "";
+        Breadcrumb = title.Length == 0 || title == label ? $"{label}  ›" : $"{label}  ›  {title}";
+        SectionIcon = SectionGlyph(Section);
+    }
+
+    /// <summary>Windows switched light/dark: rebuild the current screen so badges and avatars pick up the new colours.</summary>
+    public void OnThemeChanged()
+    {
+        UpdateHeader();
+        if (CurrentPage is { IsDirty: false } page && page is not ErrorViewModel) Show(page);
+    }
 
     public MainViewModel(AppServices services)
     {
@@ -176,6 +210,7 @@ public sealed partial class MainViewModel : ObservableObject
         Section = page.Section;
         OnPropertyChanged(nameof(CanGoBack));
         UpdateHeader();
+        UpdateBreadcrumb();
     }
 
     public bool ConfirmLeave(string question = "সংরক্ষণ না করে চলে যাবেন? যা লিখেছেন তা হারিয়ে যাবে।") =>
@@ -190,6 +225,7 @@ public sealed partial class MainViewModel : ObservableObject
         CurrentPage = page;
         Section = "";
         OnPropertyChanged(nameof(CanGoBack));
+        Breadcrumb = "এক্সেল ফাইলে সমস্যা";
     }
 
     [RelayCommand] private void GoDashboard() => ResetTo(new DashboardViewModel(S));
