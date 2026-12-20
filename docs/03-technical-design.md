@@ -202,7 +202,10 @@ It runs in the background with a progress bar. The zip is written to a `.tmp` na
 ### 7.1 Window
 
 - **Main window:** title "ভাড়ার হিসাব — {বাড়ির নাম}", minimum size 1000×650, and it remembers its size and position.
-- **Left menu:** ড্যাশবোর্ড, ভাড়াটিয়া, হিসাব, সেটিংস.
+- **Look:** a teal frame with a large rounded light panel; the selected menu item takes the panel's colour so it flows into it. Pill-shaped buttons, rounded inputs and cards, coloured initial avatars for tenants, status pills, icons from the Windows icon font (Segoe Fluent Icons / Segoe MDL2 Assets). All colours, shapes and fonts live in `Resources/Theme.xaml`, so the look can change without touching any logic.
+- **Title bar:** drawn by the app (`WindowChrome`), with its own minimise, maximise and close buttons; the window still drags, snaps and resizes normally. The top bar holds a tenant search (Ctrl+F, Enter opens the matching tenants), today's date and the landlord's avatar.
+- **Dashboard extras:** a bar chart of the money collected in each of the last 12 months (click a bar to open that month), a highlight card for what is still owed, and the five most recent payments.
+- **Left menu:** ড্যাশবোর্ড, ভাড়াটিয়া, হিসাব, সেটিংস, plus a "ব্যাকআপ নিন" card that makes the full backup.
 - **Content area:** the current screen. Back navigation works with the **Alt+←** key and a "← ফিরে যান" (go back) button.
 - **Status bar:** the Excel file path, the last-saved time, and messages.
 - **Font:** *Nirmala UI*, the Bangla font that ships with every copy of Windows 10 and 11, so screens and printouts look the same on any PC without bundling a font. The base size is 15 px for easy reading.

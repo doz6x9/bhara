@@ -73,10 +73,10 @@
                 <WrapPanel Margin="0,14,0,0">
                     <Button Content="ফোল্ডার খুলুন" Style="{StaticResource SecondaryButton}" Command="{Binding OpenFolderCommand}" Margin="0,0,8,8" />
                     <Button Content="ব্যাকআপ ফোল্ডার" Style="{StaticResource SecondaryButton}" Command="{Binding OpenBackupFolderCommand}" Margin="0,0,8,8" />
-                    <Button Content="সম্পূর্ণ ব্যাকআপ তৈরি করুন" Command="{Binding FullBackupCommand}" Margin="0,0,8,8" />
+                    <Button Content="সম্পূর্ণ ব্যাকআপ তৈরি করুন" Command="{Binding Main.FullBackupCommand}" Margin="0,0,8,8" />
                 </WrapPanel>
-                <ProgressBar Height="8" Value="{Binding BackupProgress}" Maximum="100" Margin="0,4,0,0"
-                             Visibility="{Binding IsBackingUp, Converter={StaticResource BoolToVis}}" />
+                <ProgressBar Height="6" IsIndeterminate="True" Margin="0,4,0,0"
+                             Visibility="{Binding Main.IsBackingUp, Converter={StaticResource BoolToVis}}" />
                 <TextBlock Style="{StaticResource Muted}" Margin="0,8,0,0">
                     সম্পূর্ণ ব্যাকআপে এক্সেল ফাইল ও সব কাগজপত্র (এনআইডি, জন্ম নিবন্ধন) একটি ZIP ফাইলে থাকে। এটি USB ড্রাইভ বা Google Drive-এ নিরাপদে রাখুন।
                     ব্যাকআপ থেকে ফিরিয়ে আনতে: প্রোগ্রাম বন্ধ করে ব্যাকআপ ফাইলটি "ভাড়ার-হিসাব.xlsx" নামে প্রোগ্রামের ফোল্ডারে কপি করুন।

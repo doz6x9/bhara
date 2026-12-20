@@ -2,7 +2,6 @@ using System.Text.RegularExpressions;
 using Bhara.Core;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Microsoft.Win32;
 
 namespace Bhara.ViewModels;
 
@@ -27,8 +26,6 @@ public sealed partial class SettingsViewModel(AppServices services, bool firstRu
     [ObservableProperty] private string excelPath = "";
     [ObservableProperty] private string backupInfo = "";
     [ObservableProperty] private string documentsInfo = "";
-    [ObservableProperty] private bool isBackingUp;
-    [ObservableProperty] private double backupProgress;
 
     public string Placeholders { get; } = string.Join("   ", ContractFiller.Placeholders.Select(p => "{" + p + "}"));
 
@@ -94,41 +91,5 @@ public sealed partial class SettingsViewModel(AppServices services, bool firstRu
     {
         Directory.CreateDirectory(S.Paths.BackupDir);
         Dialogs.OpenInShell(S.Paths.BackupDir);
-    }
-
-    [RelayCommand]
-    private async Task FullBackup()
-    {
-        var dialog = new SaveFileDialog
-        {
-            Title = "সম্পূর্ণ ব্যাকআপ কোথায় রাখবেন?",
-            Filter = "ZIP ফাইল (*.zip)|*.zip",
-            FileName = Path.GetFileName(S.Backup.DefaultFullBackupPath()),
-            InitialDirectory = Directory.CreateDirectory(S.Paths.BackupDir).FullName,
-        };
-        if (dialog.ShowDialog() != true) return;
-
-        IsBackingUp = true;
-        BackupProgress = 0;
-        try
-        {
-            var progress = new Progress<double>(p => BackupProgress = p * 100);
-            var target = dialog.FileName;
-            var path = await Task.Run(() => S.Backup.CreateFullBackup(S.Paths.ExcelFile, S.Paths.DocumentsDir, target, progress));
-            var mb = new FileInfo(path).Length / 1024d / 1024d;
-            Main.SetStatus("সম্পূর্ণ ব্যাকআপ তৈরি হয়েছে।");
-            if (Dialogs.Confirm($"সম্পূর্ণ ব্যাকআপ তৈরি হয়েছে:\n{path}\n({Bangla.ToBanglaDigits(mb.ToString("0.0"))} MB)\n\nফোল্ডারটি খুলবেন?"))
-                Dialogs.OpenInShell(Path.GetDirectoryName(path)!);
-        }
-        catch (Exception ex)
-        {
-            Log.Error("Full backup failed", ex);
-            Dialogs.Error("ব্যাকআপ তৈরি করা যায়নি: " + ex.Message);
-        }
-        finally
-        {
-            IsBackingUp = false;
-            RefreshInfo();
-        }
     }
 }

@@ -11,9 +11,9 @@ public sealed class StateBackgroundConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture) => value switch
     {
-        RentState.Paid => Brush("#E3F4E6"),
-        RentState.Partial => Brush("#FFF1D6"),
-        _ => Brush("#FDE4E4"),
+        RentState.Paid => Brush("#DDF3EA"),
+        RentState.Partial => Brush("#FFF3CF"),
+        _ => Brush("#FDE6E6"),
     };
 
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;
@@ -30,9 +30,9 @@ public sealed class StateForegroundConverter : IValueConverter
 {
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture) => value switch
     {
-        RentState.Paid => StateBackgroundConverter.Brush("#1B6E2B"),
-        RentState.Partial => StateBackgroundConverter.Brush("#8A5300"),
-        _ => StateBackgroundConverter.Brush("#B3261E"),
+        RentState.Paid => StateBackgroundConverter.Brush("#1B7F5C"),
+        RentState.Partial => StateBackgroundConverter.Brush("#8F6400"),
+        _ => StateBackgroundConverter.Brush("#C23B3B"),
     };
 
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) => Binding.DoNothing;

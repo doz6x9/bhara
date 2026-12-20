@@ -22,11 +22,75 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty] private string windowTitle = "ভাড়ার হিসাব";
     [ObservableProperty] private string houseName = "";
     [ObservableProperty] private string fileInfo = "";
+    [ObservableProperty] private string globalSearch = "";
+    [ObservableProperty] private string landlordName = "";
+    [ObservableProperty] private Avatar landlordAvatar = Avatar.For("landlord", "?");
+    [ObservableProperty] private bool isBackingUp;
 
     public MainViewModel(AppServices services)
     {
         S = services;
         FileInfo = S.Paths.ExcelFile;
+    }
+
+    /// <summary>"২০ ডিসেম্বর ২০২৬" in the top bar.</summary>
+    public string TodayText
+    {
+        get
+        {
+            var d = DateTime.Today;
+            return $"{Bangla.ToBanglaDigits(d.Day)} {Bangla.MonthName(d.Month)} {Bangla.ToBanglaDigits(d.Year)}";
+        }
+    }
+
+    /// <summary>Raised by Ctrl+F; the window moves the keyboard focus to the search box.</summary>
+    public event Action? FocusSearchRequested;
+
+    [RelayCommand] private void FocusSearch() => FocusSearchRequested?.Invoke();
+
+    /// <summary>Enter in the top search box: show matching tenants.</summary>
+    [RelayCommand]
+    private void Search()
+    {
+        var text = GlobalSearch.Trim();
+        ResetTo(new TenantListViewModel(S, text, includeMovedOut: text.Length > 0));
+    }
+
+    /// <summary>The full backup .zip (Excel file + all documents), from the sidebar card or Settings.</summary>
+    [RelayCommand]
+    public async Task FullBackup()
+    {
+        if (IsBackingUp) return;
+        var dialog = new Microsoft.Win32.SaveFileDialog
+        {
+            Title = "সম্পূর্ণ ব্যাকআপ কোথায় রাখবেন?",
+            Filter = "ZIP ফাইল (*.zip)|*.zip",
+            FileName = Path.GetFileName(S.Backup.DefaultFullBackupPath()),
+            InitialDirectory = Directory.CreateDirectory(S.Paths.BackupDir).FullName,
+        };
+        if (dialog.ShowDialog() != true) return;
+
+        IsBackingUp = true;
+        SetStatus("ব্যাকআপ তৈরি হচ্ছে…");
+        try
+        {
+            var target = dialog.FileName;
+            var path = await Task.Run(() => S.Backup.CreateFullBackup(S.Paths.ExcelFile, S.Paths.DocumentsDir, target));
+            var mb = new FileInfo(path).Length / 1024d / 1024d;
+            SetStatus("সম্পূর্ণ ব্যাকআপ তৈরি হয়েছে।");
+            if (Dialogs.Confirm($"সম্পূর্ণ ব্যাকআপ তৈরি হয়েছে:\n{path}\n({Bangla.ToBanglaDigits(mb.ToString("0.0"))} MB)\n\nফোল্ডারটি খুলবেন?"))
+                Dialogs.OpenInShell(Path.GetDirectoryName(path)!);
+        }
+        catch (Exception ex)
+        {
+            Log.Error("Full backup failed", ex);
+            Dialogs.Error("ব্যাকআপ তৈরি করা যায়নি: " + ex.Message);
+        }
+        finally
+        {
+            IsBackingUp = false;
+            if (CurrentPage is SettingsViewModel { IsDirty: false } settings) settings.Load();
+        }
     }
 
     public AppServices S { get; }
@@ -150,6 +214,8 @@ public sealed partial class MainViewModel : ObservableObject
         {
             var settings = S.Store.Load().Settings;
             HouseName = settings.HouseName;
+            LandlordName = string.IsNullOrWhiteSpace(settings.LandlordName) ? "বাড়িওয়ালা" : settings.LandlordName;
+            LandlordAvatar = Avatar.For("landlord", LandlordName);
             WindowTitle = string.IsNullOrWhiteSpace(settings.HouseName) ? "ভাড়ার হিসাব" : $"ভাড়ার হিসাব — {settings.HouseName}";
         }
         catch (BharaException)

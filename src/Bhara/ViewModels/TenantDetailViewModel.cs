@@ -41,6 +41,7 @@ public sealed partial class TenantDetailViewModel(AppServices services, string t
     [ObservableProperty] private string balance = "";
     [ObservableProperty] private bool hasPayments;
     [ObservableProperty] private bool hasDocuments;
+    [ObservableProperty] private Avatar? tenantAvatar;
 
     public ObservableCollection<InfoItem> Info { get; } = [];
     public ObservableCollection<PaymentRow> Payments { get; } = [];
@@ -53,6 +54,7 @@ public sealed partial class TenantDetailViewModel(AppServices services, string t
         var t = _tenant;
 
         Name = t.Name;
+        TenantAvatar = Avatar.For(t.Id, t.Name);
         Subtitle = $"আইডি: {t.Id}" + (t.Unit.Length > 0 ? $"  ·  ফ্ল্যাট: {t.Unit}" : "");
         StatusLabel = Labels.Status(t.Status) + (t.Status == TenantStatus.MovedOut && t.MovedOut is { } mo ? $" ({Bangla.Date(mo)})" : "");
         IsActive = t.Status == TenantStatus.Active;

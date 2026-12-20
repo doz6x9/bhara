@@ -19,12 +19,12 @@
                 <DataGrid ItemsSource="{Binding Rows}" Visibility="{Binding HasRows, Converter={StaticResource BoolToVis}}">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="রসিদ নং" Binding="{Binding Receipt}" Width="90" />
-                        <DataGridTextColumn Header="জমার তারিখ" Binding="{Binding Date}" Width="*" MinWidth="112" />
+                        <DataGridTextColumn Header="জমার তারিখ" Binding="{Binding Date}" Width="*" MinWidth="132" />
                         <DataGridTextColumn Header="ভাড়াটিয়া" Binding="{Binding TenantName}" Width="1.6*" />
                         <DataGridTextColumn Header="ফ্ল্যাট" Binding="{Binding Unit}" Width="80" />
-                        <DataGridTextColumn Header="ভাড়ার মাস" Binding="{Binding Month}" Width="1.2*" MinWidth="138" />
+                        <DataGridTextColumn Header="ভাড়ার মাস" Binding="{Binding Month}" Width="1.2*" MinWidth="152" />
                         <DataGridTextColumn Header="টাকা" Binding="{Binding Amount}" Width="*" MinWidth="100" />
-                        <DataGridTextColumn Header="মাধ্যম" Binding="{Binding Method}" Width="*" MinWidth="108" />
+                        <DataGridTextColumn Header="মাধ্যম" Binding="{Binding Method}" Width="*" MinWidth="120" />
                         <DataGridTextColumn Header="নোট" Binding="{Binding Note}" Width="1.2*" />
                         <DataGridTemplateColumn Header="" Width="150">
                             <DataGridTemplateColumn.CellTemplate>
