@@ -17,6 +17,10 @@
     <ProjectReference Include="..\Bhara.Core\Bhara.Core.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <!-- WPF leaves System.IO out of the implicit usings (its Path clashes with Shapes.Path; we don't import Shapes). -->
+    <Using Include="System.IO" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
   </ItemGroup>
 </Project>

@@ -2,10 +2,7 @@
 # Existing data in that folder (Excel file, backup\, কাগজপত্র\) is left alone.
 
 $ErrorActionPreference = 'Stop'
-$dotnet = if ($env:BHARA_DOTNET) { $env:BHARA_DOTNET } else { 'E:\dotnet\dotnet.exe' }
-if (-not $env:NUGET_PACKAGES) { $env:NUGET_PACKAGES = 'E:\nuget\packages' }
-$env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
-$env:DOTNET_NOLOGO = '1'
+. (Join-Path $PSScriptRoot 'scripts\dotnet.ps1')
 
 Set-Location $PSScriptRoot
 $out = Join-Path $PSScriptRoot 'dist\ভাড়ার-হিসাব'

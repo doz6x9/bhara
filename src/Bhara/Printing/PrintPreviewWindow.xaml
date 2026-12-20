@@ -1,0 +1,31 @@
+<Window x:Class="Bhara.Printing.PrintPreviewWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="960" Height="1000" MinWidth="700" MinHeight="500"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        FontFamily="{StaticResource AppFont}" FontSize="15"
+        Background="{StaticResource BackgroundBrush}">
+    <Window.InputBindings>
+        <KeyBinding Key="P" Modifiers="Control" Command="{x:Static ApplicationCommands.Print}" />
+        <KeyBinding Key="Escape" Command="{x:Static ApplicationCommands.Close}" />
+    </Window.InputBindings>
+    <Window.CommandBindings>
+        <CommandBinding Command="{x:Static ApplicationCommands.Print}" Executed="OnPrint" />
+        <CommandBinding Command="{x:Static ApplicationCommands.Close}" Executed="OnClose" />
+    </Window.CommandBindings>
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" Padding="16,10">
+            <DockPanel>
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="প্রিন্ট করুন" Command="{x:Static ApplicationCommands.Print}" Padding="24,7" />
+                    <CheckBox x:Name="OptionBox" Margin="18,0,0,0" Visibility="Collapsed" Checked="OnOptionChanged" Unchecked="OnOptionChanged" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <TextBlock Text="PDF বানাতে প্রিন্টার হিসেবে &quot;Microsoft Print to PDF&quot; বেছে নিন" Style="{StaticResource Muted}" VerticalAlignment="Center" Margin="0,0,14,0" />
+                    <Button Content="বন্ধ করুন" Style="{StaticResource SecondaryButton}" Command="{x:Static ApplicationCommands.Close}" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <DocumentViewer x:Name="Viewer" Background="#E9ECEA" />
+    </DockPanel>
+</Window>

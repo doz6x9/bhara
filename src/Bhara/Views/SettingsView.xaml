@@ -1,0 +1,87 @@
+<UserControl x:Class="Bhara.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.InputBindings>
+        <KeyBinding Key="S" Modifiers="Control" Command="{Binding SaveCommand}" />
+    </UserControl.InputBindings>
+    <StackPanel MaxWidth="980" HorizontalAlignment="Left">
+        <TextBlock Text="সেটিংস" Style="{StaticResource PageTitle}" Margin="0,0,0,14" />
+
+        <Border Style="{StaticResource Card}" Background="{StaticResource PrimaryLightBrush}" BorderBrush="#BFDCCF"
+                Visibility="{Binding FirstRun, Converter={StaticResource BoolToVis}}">
+            <TextBlock TextWrapping="Wrap" FontSize="16">
+                স্বাগতম! প্রথমে আপনার নাম, ফোন আর বাড়ির ঠিকানা দিন। এগুলো রসিদ ও চুক্তিপত্রে ছাপা হবে।
+                তারপর "সংরক্ষণ" চাপুন।
+            </TextBlock>
+        </Border>
+
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBlock Text="বাড়িওয়ালা ও বাড়ির তথ্য" Style="{StaticResource SectionTitle}" />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="24" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="বাড়িওয়ালার নাম" Style="{StaticResource FieldLabel}" Margin="0,0,0,4" />
+                        <TextBox Text="{Binding LandlordName, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Text="বাড়িওয়ালার ফোন" Style="{StaticResource FieldLabel}" />
+                        <TextBox Text="{Binding LandlordPhone, UpdateSourceTrigger=PropertyChanged}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="বাড়ির নাম" Style="{StaticResource FieldLabel}" Margin="0,0,0,4" />
+                        <TextBox Text="{Binding HouseName, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Text="বাড়ির ঠিকানা" Style="{StaticResource FieldLabel}" />
+                        <TextBox Text="{Binding HouseAddress, UpdateSourceTrigger=PropertyChanged}" />
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <DockPanel>
+                    <TextBlock Text="চুক্তিপত্রের লেখা" Style="{StaticResource SectionTitle}" />
+                    <Button Content="নমুনা লেখা ফিরিয়ে আনুন" Style="{StaticResource SecondaryButton}" Command="{Binding ResetContractCommand}" HorizontalAlignment="Right" />
+                </DockPanel>
+                <TextBlock Style="{StaticResource Muted}" Margin="0,0,0,8">
+                    প্রতিটি অনুচ্ছেদের মাঝে একটি খালি লাইন রাখুন। নিচের { } চিহ্নের শব্দগুলো প্রিন্টের সময় ভাড়াটিয়ার তথ্য দিয়ে বসে যাবে।
+                    তথ্য না থাকলে সেখানে ফাঁকা লাইন (__________) ছাপা হবে। নমুনা লেখাটি আইনি পরামর্শ নয়।
+                </TextBlock>
+                <TextBox Text="{Binding ContractText, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource MultiLineBox}" Height="340" FontSize="15" />
+                <TextBlock Text="ব্যবহারযোগ্য শব্দ:" Style="{StaticResource FieldLabel}" />
+                <TextBox Text="{Binding Placeholders, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0" Background="Transparent" FontSize="14" Foreground="{StaticResource PrimaryDarkBrush}" />
+            </StackPanel>
+        </Border>
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+            <Button Content="সংরক্ষণ" Command="{Binding SaveCommand}" Padding="28,8" />
+        </StackPanel>
+
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBlock Text="ফাইল ও ব্যাকআপ" Style="{StaticResource SectionTitle}" />
+                <TextBlock Text="এক্সেল ফাইল" Style="{StaticResource FieldLabel}" Margin="0,0,0,2" />
+                <TextBlock Text="{Binding ExcelPath}" TextWrapping="Wrap" />
+                <TextBlock Text="স্বয়ংক্রিয় ব্যাকআপ (প্রতিবার সংরক্ষণের আগে, শেষ ২০০টি রাখা হয়)" Style="{StaticResource FieldLabel}" />
+                <TextBlock Text="{Binding BackupInfo}" TextWrapping="Wrap" />
+                <TextBlock Text="কাগজপত্রের ফোল্ডার" Style="{StaticResource FieldLabel}" />
+                <TextBlock Text="{Binding DocumentsInfo}" TextWrapping="Wrap" />
+
+                <WrapPanel Margin="0,14,0,0">
+                    <Button Content="ফোল্ডার খুলুন" Style="{StaticResource SecondaryButton}" Command="{Binding OpenFolderCommand}" Margin="0,0,8,8" />
+                    <Button Content="ব্যাকআপ ফোল্ডার" Style="{StaticResource SecondaryButton}" Command="{Binding OpenBackupFolderCommand}" Margin="0,0,8,8" />
+                    <Button Content="সম্পূর্ণ ব্যাকআপ তৈরি করুন" Command="{Binding FullBackupCommand}" Margin="0,0,8,8" />
+                </WrapPanel>
+                <ProgressBar Height="8" Value="{Binding BackupProgress}" Maximum="100" Margin="0,4,0,0"
+                             Visibility="{Binding IsBackingUp, Converter={StaticResource BoolToVis}}" />
+                <TextBlock Style="{StaticResource Muted}" Margin="0,8,0,0">
+                    সম্পূর্ণ ব্যাকআপে এক্সেল ফাইল ও সব কাগজপত্র (এনআইডি, জন্ম নিবন্ধন) একটি ZIP ফাইলে থাকে। এটি USB ড্রাইভ বা Google Drive-এ নিরাপদে রাখুন।
+                    ব্যাকআপ থেকে ফিরিয়ে আনতে: প্রোগ্রাম বন্ধ করে ব্যাকআপ ফাইলটি "ভাড়ার-হিসাব.xlsx" নামে প্রোগ্রামের ফোল্ডারে কপি করুন।
+                </TextBlock>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

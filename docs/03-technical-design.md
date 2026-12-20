@@ -33,7 +33,7 @@ A Windows desktop app, `bhara.exe`, written in **C# on .NET 10 (LTS)** with **WP
 | **C# / .NET** | Microsoft's own platform for Windows apps. Free tools and long-term support. |
 | **WPF** (not WinForms or WinUI 3) | Draws text with DirectWrite, so Bangla conjuncts (ক্ষ, ন্ত, র্ত) render correctly. Has a mature printing system (paginated documents, Print Preview). Very stable, with simple deployment. WinForms is weaker at both text and printing. WinUI 3 is newer, harder to deploy as a single `.exe`, and has weak printing. |
 | **ClosedXML** | The most-used free (MIT) .NET library for *editing* existing `.xlsx` files. It keeps other sheets, extra columns and formatting, and doesn't need Excel installed. |
-| **.NET 10 LTS** | Supported until November 2028. .NET 8, which is on this PC, is already out of support. |
+| **.NET 10 LTS** | Supported until November 2028. .NET 8 is already out of support. |
 | **Self-contained single file** | The landlord installs nothing. Copy the folder, double-click, done. |
 
 ## 3. Libraries
@@ -52,43 +52,36 @@ Everything else comes with .NET itself: WPF, printing, file I/O and logging to a
 
 ```
 bhara/
-├─ Bhara.sln
-├─ src/Bhara/
-│  ├─ Bhara.csproj               net10.0-windows10.0.19041.0, UseWPF, single-file publish
-│  ├─ App.xaml(.cs)              start-up, single instance, global error handler, Bangla font
-│  ├─ MainWindow.xaml            left menu + content area + status bar
-│  ├─ Models/                    Tenant, Payment, Settings, YearMonth, PaymentMethod, TenantStatus, Book
+├─ Bhara.slnx
+├─ src/Bhara.Core/               class library (net10.0), no UI: everything the tests cover
+│  ├─ Models/                    Tenant, Payment, Settings, YearMonth, Book, Labels (Bangla status/method words)
 │  ├─ Excel/
 │  │  ├─ Schema.cs               sheet names, Bangla headers, column types
+│  │  ├─ Cells.cs                reads cells the way they may have been typed in Excel
 │  │  ├─ ExcelReader.cs          workbook → Book (finds columns by header text)
-│  │  ├─ ExcelWriter.cs          Book → workbook (only the changed sheets)
-│  │  ├─ ExcelStore.cs           load, cache, change watching, lock check, safe save
-│  │  └─ BackupService.cs        copy before save, keep newest 200; full backup .zip
-│  ├─ Documents/
-│  │  ├─ DocumentStore.cs        per-tenant folders under কাগজপত্র\, add / list / rename / recycle
-│  │  └─ DocumentType.cs         NID front/back, birth certificate, photo, other + file-name prefixes
-│  ├─ Services/
-│  │  ├─ AppPaths.cs             program folder, Excel, backup\, কাগজপত্র\, write-permission check
-│  │  ├─ RentCalculator.cs       paid, due, total owed, advance, status badge
-│  │  ├─ Bangla.cs               digits, ৳ money, dates, month names, number → words, parsing
-│  │  └─ ContractFiller.cs       placeholder replacement
-│  ├─ ViewModels/                one per screen (Dashboard, TenantList, TenantDetail,
-│  │                             TenantEdit, Payment, Records, Settings)
+│  │  ├─ ExcelWriter.cs          Book → workbook (rows updated in place)
+│  │  └─ ExcelStore.cs           load, cache, lock check, safe save
+│  ├─ Documents/DocumentStore.cs per-tenant folders under কাগজপত্র\, types, add / list / rename / recycle
+│  ├─ AppPaths.cs                program folder, Excel, backup\, কাগজপত্র\, write-permission check
+│  ├─ BackupService.cs           copy before save, keep newest 200; full backup .zip
+│  ├─ RentCalculator.cs          paid, due, total owed, advance, status badge
+│  ├─ Bangla.cs                  digits, ৳ money, dates, month names, number → words, parsing
+│  ├─ ContractFiller.cs          placeholders and the sample contract
+│  └─ Log.cs                     bhara.log
+├─ src/Bhara/                    the WPF app (net10.0-windows10.0.19041.0, single-file publish)
+│  ├─ App.xaml(.cs)              start-up, single instance, write check, global error handler
+│  ├─ MainWindow.xaml            left menu + content area + status bar
+│  ├─ ViewModels/                MainViewModel (navigation, file watching) + one per screen
 │  ├─ Views/                     one XAML view per screen
-│  ├─ Printing/
-│  │  ├─ ReceiptDocument.cs      builds a FixedDocument: A4, two copies
-│  │  ├─ ContractDocument.cs     builds a FlowDocument, paginated to A4
-│  │  └─ PrintPreviewWindow.xaml DocumentViewer + Print button
-│  ├─ Resources/
-│  │  ├─ Strings.bn.xaml         every Bangla label and message in one place
-│  │  ├─ Theme.xaml              colours, font sizes, button styles
-│  │  └─ Fonts/NotoSansBengali-*.ttf + OFL.txt
-│  └─ app.manifest               per-monitor DPI awareness
-├─ tests/Bhara.Tests/            xUnit: Bangla, calculations, Excel round-trip, lock
-└─ docs/
+│  ├─ Printing/                  receipt, contract, records and document printing; preview window; image/PDF loading
+│  ├─ Resources/Theme.xaml       colours, font, button, form and table styles
+│  ├─ Dialogs.cs, DocumentTypeDialog.cs, Converters.cs
+├─ tests/Bhara.Tests/            xUnit: Bangla, calculations, Excel round-trip, lock, documents, backups
+├─ scripts/dotnet.ps1            finds a .NET 10 SDK for build.ps1 and publish.ps1
+└─ docs/                         these documents and screenshots
 ```
 
-**Pattern:** MVVM. Views contain only layout. ViewModels hold screen state and commands. Services and the store hold the logic. This makes the logic unit-testable without opening windows.
+**Pattern:** MVVM. Views contain only layout. ViewModels hold screen state and commands. All logic lives in `Bhara.Core`, which has no UI, so it is unit-tested without opening windows. Bangla screen text is written directly in the views and view models.
 
 ## 5. Data model
 
@@ -212,7 +205,7 @@ It runs in the background with a progress bar. The zip is written to a `.tmp` na
 - **Left menu:** ড্যাশবোর্ড, ভাড়াটিয়া, হিসাব, সেটিংস.
 - **Content area:** the current screen. Back navigation works with the **Alt+←** key and a "← ফিরে যান" (go back) button.
 - **Status bar:** the Excel file path, the last-saved time, and messages.
-- **Font:** Noto Sans Bengali (built in) for everything, falling back to Windows' *Nirmala UI*. The base size is 15 px for easy reading.
+- **Font:** *Nirmala UI*, the Bangla font that ships with every copy of Windows 10 and 11, so screens and printouts look the same on any PC without bundling a font. The base size is 15 px for easy reading.
 - **Keyboard:** Enter saves a form, Esc cancels, Ctrl+P prints on the receipt and contract screens.
 
 ### 7.2 Screens (behaviour as in the functional spec §3)
@@ -274,7 +267,7 @@ These are covered by unit tests, including 0, 1, 99, 100, 101, 1000, 1 lakh and 
 
 ## 11. Security and privacy
 
-- **No network access at all.** The app never opens a connection. Tenant data, including NID, phone, email and parents' names, stays in the Excel file on this PC.
+- **No network access at all.** The app never opens a connection. Tenant data, including NID, phone, email and parents' names, stays in the Excel file on the landlord's PC.
 - There are no logins, which matches the scope: anyone using the PC can use the app. The landlord can protect the PC with their Windows password.
 - **The Excel file isn't encrypted.** Anyone with the file can read it. Advise keeping backup copies (USB drive, Google Drive) somewhere private.
 - **NID and birth-certificate images** in `কাগজপত্র\` aren't encrypted either. They're the most sensitive data the app holds. A full backup `.zip` contains them too, so it should be kept somewhere private.
@@ -283,17 +276,17 @@ These are covered by unit tests, including 0, 1, 99, 100, 101, 1000, 1 lakh and 
 ## 12. Building and delivery
 
 **Developer PC (one-time, needs internet):**
-- **.NET 10 SDK.** This PC has only the .NET 8 desktop runtime, with no SDK.
+- **.NET 10 SDK.** If the `dotnet` on the PATH is older, set `BHARA_DOTNET` to a .NET 10 `dotnet.exe`; the scripts use it.
 - Optional: Visual Studio 2026 Community (free) for designing the screens. The SDK alone is enough to build.
 
-**Build:**
+**Build:** `.\build.ps1` (build and tests), `.\publish.ps1` (the delivered `.exe`), which runs:
 ```
 dotnet publish src/Bhara -c Release -r win-x64 --self-contained true
   -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
-  -p:EnableCompressionInSingleFile=true
+  -p:EnableCompressionInSingleFile=true -p:DebugType=None
 ```
 
-This produces **one `bhara.exe` of about 70–90 MB**, which includes the .NET runtime, so the landlord installs nothing.
+This produces **one `bhara.exe` of about 67 MB**, which includes the .NET runtime, so the landlord installs nothing.
 
 **Decided (2026-12-20): self-contained.** The landlord installs nothing.
 

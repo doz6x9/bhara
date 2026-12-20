@@ -1,0 +1,149 @@
+<UserControl x:Class="Bhara.Views.TenantDetailView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <!-- Header and actions -->
+        <DockPanel Margin="0,0,0,18">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{Binding Name}" Style="{StaticResource PageTitle}" />
+                    <Border CornerRadius="10" Padding="10,2" Margin="12,0,0,0" VerticalAlignment="Center" Background="{StaticResource PrimaryLightBrush}">
+                        <TextBlock Text="{Binding StatusLabel}" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource PrimaryDarkBrush}" />
+                    </Border>
+                </StackPanel>
+                <TextBlock Text="{Binding Subtitle}" Style="{StaticResource Muted}" Margin="0,4,0,0" />
+            </StackPanel>
+            <WrapPanel HorizontalAlignment="Right" VerticalAlignment="Center">
+                <Button Content="টাকা জমা" Command="{Binding PayCommand}" Margin="0,0,8,0" />
+                <Button Content="সম্পাদনা" Style="{StaticResource SecondaryButton}" Command="{Binding EditCommand}" Margin="0,0,8,0" />
+                <Button Content="চুক্তিপত্র প্রিন্ট" Style="{StaticResource SecondaryButton}" Command="{Binding ContractCommand}" Margin="0,0,8,0" />
+                <Button Content="চলে গেছেন হিসেবে চিহ্নিত করুন" Style="{StaticResource DangerButton}" Command="{Binding MoveOutCommand}"
+                        Visibility="{Binding IsActive, Converter={StaticResource BoolToVis}}" />
+                <Button Content="আবার সক্রিয় করুন" Style="{StaticResource SecondaryButton}" Command="{Binding ReactivateCommand}"
+                        Visibility="{Binding IsActive, Converter={StaticResource BoolToVis}, ConverterParameter=not}" />
+            </WrapPanel>
+        </DockPanel>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Information -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="তথ্য" Style="{StaticResource SectionTitle}" />
+                    <ItemsControl ItemsSource="{Binding Info}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate><UniformGrid Columns="2" /></ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="0,0,16,12">
+                                    <TextBlock Text="{Binding Label}" Style="{StaticResource Muted}" />
+                                    <TextBlock Text="{Binding Value}" FontSize="16" TextWrapping="Wrap" Margin="0,2,0,0" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- Totals -->
+            <StackPanel Grid.Column="2">
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="মোট জমা" Style="{StaticResource Muted}" />
+                        <TextBlock Text="{Binding TotalPaid}" Style="{StaticResource CardValue}" Foreground="{StaticResource SuccessBrush}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="মোট বকেয়া (এই মাস পর্যন্ত)" Style="{StaticResource Muted}" />
+                        <TextBlock Text="{Binding Balance}" Style="{StaticResource CardValue}" Foreground="{StaticResource DangerBrush}" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+
+        <!-- Documents -->
+        <Border x:Name="DocumentsPanel" Style="{StaticResource Card}" AllowDrop="True" Drop="OnDrop" DragOver="OnDragOver">
+            <StackPanel>
+                <DockPanel Margin="0,0,0,6">
+                    <TextBlock Text="কাগজপত্র (এনআইডি, জন্ম নিবন্ধন)" Style="{StaticResource SectionTitle}" />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="আপলোড" Command="{Binding UploadCommand}" Margin="0,0,8,0" />
+                        <Button Content="ফোল্ডার খুলুন" Style="{StaticResource SecondaryButton}" Command="{Binding OpenFolderCommand}" />
+                    </StackPanel>
+                </DockPanel>
+                <TextBlock Text="JPG, PNG বা PDF ফাইল (১০ MB পর্যন্ত)। ফাইল এখানে টেনে এনেও ছাড়তে পারেন।" Style="{StaticResource Muted}" Margin="0,0,0,10" />
+
+                <ItemsControl ItemsSource="{Binding Documents}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Width="220" Margin="0,0,12,12" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="8" Background="#FAFBFA" Padding="10">
+                                <StackPanel>
+                                    <Border Height="140" Background="White" CornerRadius="4" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+                                        <Grid>
+                                            <TextBlock Text="PDF" FontSize="28" FontWeight="Bold" Foreground="#C9D3CE" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                       Visibility="{Binding IsPdf, Converter={StaticResource BoolToVis}}" />
+                                            <Image Source="{Binding Thumbnail}" Stretch="Uniform" Margin="4" />
+                                        </Grid>
+                                    </Border>
+                                    <TextBlock Text="{Binding TypeLabel}" FontWeight="SemiBold" Margin="0,8,0,0" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{Binding Added, StringFormat='যোগ: {0}'}" Style="{StaticResource Muted}" />
+                                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                        <Button Content="দেখুন" Style="{StaticResource SmallButton}"
+                                                Command="{Binding DataContext.ViewDocumentCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
+                                        <Button Content="প্রিন্ট" Style="{StaticResource SmallButton}"
+                                                Command="{Binding DataContext.PrintDocumentCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
+                                        <Button Content="মুছুন" Style="{StaticResource SmallDangerButton}"
+                                                Command="{Binding DataContext.DeleteDocumentCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock Text="এখনো কোনো কাগজ যোগ করা হয়নি।" Style="{StaticResource Muted}"
+                           Visibility="{Binding HasDocuments, Converter={StaticResource BoolToVis}, ConverterParameter=not}" />
+            </StackPanel>
+        </Border>
+
+        <!-- Payment history -->
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBlock Text="জমার ইতিহাস" Style="{StaticResource SectionTitle}" />
+                <DataGrid ItemsSource="{Binding Payments}" Visibility="{Binding HasPayments, Converter={StaticResource BoolToVis}}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="রসিদ নং" Binding="{Binding Receipt}" Width="90" />
+                        <DataGridTextColumn Header="ভাড়ার মাস" Binding="{Binding Month}" Width="1.3*" MinWidth="138" />
+                        <DataGridTextColumn Header="টাকা" Binding="{Binding Amount}" Width="*" MinWidth="100" />
+                        <DataGridTextColumn Header="জমার তারিখ" Binding="{Binding Date}" Width="*" MinWidth="112" />
+                        <DataGridTextColumn Header="মাধ্যম" Binding="{Binding Method}" Width="*" MinWidth="108" />
+                        <DataGridTextColumn Header="নোট" Binding="{Binding Note}" Width="1.5*" />
+                        <DataGridTemplateColumn Header="" Width="150">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Button Content="রসিদ" Style="{StaticResource SmallButton}"
+                                                Command="{Binding DataContext.ReceiptCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
+                                        <Button Content="মুছুন" Style="{StaticResource SmallDangerButton}"
+                                                Command="{Binding DataContext.DeletePaymentCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+                <TextBlock Text="এখনো কোনো টাকা জমা হয়নি।" Style="{StaticResource Muted}"
+                           Visibility="{Binding HasPayments, Converter={StaticResource BoolToVis}, ConverterParameter=not}" />
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

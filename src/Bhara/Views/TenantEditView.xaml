@@ -1,0 +1,111 @@
+<UserControl x:Class="Bhara.Views.TenantEditView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.InputBindings>
+        <KeyBinding Key="Escape" Command="{Binding CancelCommand}" />
+        <KeyBinding Key="S" Modifiers="Control" Command="{Binding SaveCommand}" />
+    </UserControl.InputBindings>
+    <!-- A column that fills the space up to 900 px, so both halves of the form get equal width. -->
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" MaxWidth="900" />
+            <ColumnDefinition Width="0" />
+        </Grid.ColumnDefinitions>
+    <StackPanel>
+        <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitle}" Margin="0,0,0,18" />
+
+        <Border Style="{StaticResource Card}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="24" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="নাম *" Style="{StaticResource FieldLabel}" />
+                    <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" x:Name="FirstBox" />
+                    <TextBlock Text="{Binding NameError}" Style="{StaticResource ErrorText}" />
+
+                    <TextBlock Text="পিতার নাম" Style="{StaticResource FieldLabel}" />
+                    <TextBox Text="{Binding FatherName, UpdateSourceTrigger=PropertyChanged}" />
+
+                    <TextBlock Text="মাতার নাম" Style="{StaticResource FieldLabel}" />
+                    <TextBox Text="{Binding MotherName, UpdateSourceTrigger=PropertyChanged}" />
+
+                    <TextBlock Text="ফোন" Style="{StaticResource FieldLabel}" />
+                    <TextBox Text="{Binding Phone, UpdateSourceTrigger=PropertyChanged}" />
+
+                    <TextBlock Text="ইমেইল" Style="{StaticResource FieldLabel}" />
+                    <TextBox Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Text="{Binding EmailError}" Style="{StaticResource ErrorText}" />
+
+                    <TextBlock Text="এনআইডি নম্বর" Style="{StaticResource FieldLabel}" />
+                    <TextBox Text="{Binding Nid, UpdateSourceTrigger=PropertyChanged}" />
+
+                    <TextBlock Text="স্থায়ী ঠিকানা" Style="{StaticResource FieldLabel}" />
+                    <TextBox Text="{Binding Address, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource MultiLineBox}" Height="70" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="ফ্ল্যাট/ইউনিট" Style="{StaticResource FieldLabel}" />
+                    <TextBox Text="{Binding Unit, UpdateSourceTrigger=PropertyChanged}" />
+
+                    <TextBlock Text="মাসিক ভাড়া (টাকা) *" Style="{StaticResource FieldLabel}" />
+                    <TextBox Text="{Binding RentText, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Text="{Binding RentError}" Style="{StaticResource ErrorText}" />
+
+                    <TextBlock Text="জামানত (টাকা)" Style="{StaticResource FieldLabel}" />
+                    <TextBox Text="{Binding DepositText, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Text="{Binding DepositError}" Style="{StaticResource ErrorText}" />
+
+                    <TextBlock Text="শুরুর তারিখ *" Style="{StaticResource FieldLabel}" />
+                    <DatePicker SelectedDate="{Binding StartDate}" />
+                    <TextBlock Text="{Binding StartError}" Style="{StaticResource ErrorText}" />
+
+                    <StackPanel Visibility="{Binding IsMovedOut, Converter={StaticResource BoolToVis}}">
+                        <TextBlock Text="চলে যাওয়ার তারিখ" Style="{StaticResource FieldLabel}" />
+                        <DatePicker SelectedDate="{Binding MovedOutDate}" />
+                        <TextBlock Text="{Binding MovedOutError}" Style="{StaticResource ErrorText}" />
+                    </StackPanel>
+
+                    <TextBlock Text="নোট" Style="{StaticResource FieldLabel}" />
+                    <TextBox Text="{Binding Note, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource MultiLineBox}" Height="70" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Documents on the "new tenant" form -->
+        <Border Style="{StaticResource Card}" Visibility="{Binding IsNew, Converter={StaticResource BoolToVis}}">
+            <StackPanel>
+                <DockPanel>
+                    <TextBlock Text="কাগজপত্র (এনআইডি, জন্ম নিবন্ধন)" Style="{StaticResource SectionTitle}" />
+                    <Button Content="আপলোড" Style="{StaticResource SecondaryButton}" Command="{Binding AddDocumentsCommand}" HorizontalAlignment="Right" />
+                </DockPanel>
+                <TextBlock Text="সংরক্ষণ করার সময় ফাইলগুলো ভাড়াটিয়ার ফোল্ডারে কপি হবে।" Style="{StaticResource Muted}" />
+                <ItemsControl ItemsSource="{Binding PendingDocuments}" Margin="0,8,0,0">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <DockPanel Margin="0,3">
+                                <Button DockPanel.Dock="Right" Content="বাদ দিন" Style="{StaticResource SmallDangerButton}"
+                                        Command="{Binding DataContext.RemovePendingCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
+                                <TextBlock VerticalAlignment="Center">
+                                    <Run Text="{Binding TypeLabel, Mode=OneWay}" FontWeight="SemiBold" />
+                                    <Run Text=" — " />
+                                    <Run Text="{Binding FileName, Mode=OneWay}" Foreground="{StaticResource MutedBrush}" />
+                                </TextBlock>
+                            </DockPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
+
+        <StackPanel Orientation="Horizontal">
+            <Button Content="সংরক্ষণ" Command="{Binding SaveCommand}" Padding="28,8" />
+            <Button Content="বাতিল" Style="{StaticResource SecondaryButton}" Command="{Binding CancelCommand}" Margin="10,0,0,0" />
+        </StackPanel>
+        <TextBlock Text="* চিহ্নিত ঘরগুলো পূরণ করা বাধ্যতামূলক। টাকার পরিমাণ বাংলা বা ইংরেজি অঙ্কে লিখতে পারেন।" Style="{StaticResource Muted}" Margin="0,10,0,0" />
+    </StackPanel>
+    </Grid>
+</UserControl>

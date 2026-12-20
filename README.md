@@ -11,9 +11,19 @@ An offline Windows app for a landlord to keep tenant and rent records **in Bangl
 - An automatic backup before every save, plus a full backup `.zip` on request
 - No internet, no install, no account
 
+## Screenshots
+
+Sample data, not real tenants.
+
+| | |
+|---|---|
+| ![Dashboard](docs/screenshots/01-dashboard.png) **ড্যাশবোর্ড**: who paid this month | ![Tenant](docs/screenshots/03-tenant-details.png) **ভাড়াটিয়ার বিবরণ**: details, documents, history |
+| ![Payment](docs/screenshots/05-record-payment.png) **টাকা জমা**: record a payment | ![Receipt](docs/screenshots/08-receipt-preview.png) **রসিদ**: two-copy A4 receipt |
+| ![Contract](docs/screenshots/09-contract-preview.png) **চুক্তিপত্র**: filled-in contract | ![Records](docs/screenshots/06-records.png) **হিসাব**: all payments |
+
 ## Status
 
-In development. The plan is in [`docs/`](docs):
+Version 1 is built and runs; it is being tested against the acceptance checklist in the functional spec. The plan is in [`docs/`](docs):
 
 | Document | What it covers |
 |---|---|
@@ -39,12 +49,14 @@ Your data stays in that folder:
 
 ## Building
 
-Needs the .NET 10 SDK. On the original development PC it lives at `E:\dotnet`, so the scripts use that path.
+Needs the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) on Windows.
 
 ```powershell
 .\build.ps1            # build and run the tests
 .\publish.ps1          # make dist\ভাড়ার-হিসাব\bhara.exe (self-contained, one file)
 ```
+
+If the `dotnet` on your PATH is an older version, set `BHARA_DOTNET` to the full path of a .NET 10 `dotnet.exe` first.
 
 ## Project layout
 

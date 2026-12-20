@@ -1,0 +1,41 @@
+<UserControl x:Class="Bhara.Views.PaymentView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.InputBindings>
+        <KeyBinding Key="Escape" Command="{Binding CancelCommand}" />
+        <KeyBinding Key="Enter" Command="{Binding SaveCommand}" />
+    </UserControl.InputBindings>
+    <StackPanel MaxWidth="620" HorizontalAlignment="Left">
+        <TextBlock Text="টাকা জমা" Style="{StaticResource PageTitle}" />
+        <TextBlock Text="{Binding TenantLabel}" FontSize="18" FontWeight="SemiBold" Margin="0,6,0,0" />
+        <TextBlock Text="{Binding RentLabel}" Style="{StaticResource Muted}" Margin="0,2,0,16" />
+
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBlock Text="ভাড়ার মাস" Style="{StaticResource FieldLabel}" Margin="0,0,0,4" />
+                <ComboBox ItemsSource="{Binding Months}" SelectedItem="{Binding SelectedMonth}" MaxDropDownHeight="420" />
+
+                <TextBlock Text="টাকার পরিমাণ" Style="{StaticResource FieldLabel}" />
+                <TextBox x:Name="AmountBox" Text="{Binding AmountText, UpdateSourceTrigger=PropertyChanged}" FontSize="18" PreviewTextInput="OnAmountTyped" />
+                <TextBlock Text="{Binding AmountWords}" Style="{StaticResource Muted}" Margin="0,4,0,0" />
+                <TextBlock Text="{Binding AmountError}" Style="{StaticResource ErrorText}" />
+
+                <TextBlock Text="জমার তারিখ" Style="{StaticResource FieldLabel}" />
+                <DatePicker SelectedDate="{Binding PaidOn}" />
+                <TextBlock Text="{Binding DateError}" Style="{StaticResource ErrorText}" />
+
+                <TextBlock Text="মাধ্যম" Style="{StaticResource FieldLabel}" />
+                <ComboBox ItemsSource="{Binding Methods}" SelectedItem="{Binding SelectedMethod}" />
+
+                <TextBlock Text="নোট (ঐচ্ছিক)" Style="{StaticResource FieldLabel}" />
+                <TextBox Text="{Binding Note, UpdateSourceTrigger=PropertyChanged}" MaxLength="200" />
+            </StackPanel>
+        </Border>
+
+        <StackPanel Orientation="Horizontal">
+            <Button Content="সংরক্ষণ ও রসিদ প্রিন্ট" Command="{Binding SaveCommand}" Padding="24,8" />
+            <Button Content="বাতিল" Style="{StaticResource SecondaryButton}" Command="{Binding CancelCommand}" Margin="10,0,0,0" />
+        </StackPanel>
+        <TextBlock Text="একই মাসের ভাড়া কয়েকবারে জমা দেওয়া যায়। বেশি জমা দিলে তা অগ্রিম হিসেবে ধরা হবে।" Style="{StaticResource Muted}" Margin="0,10,0,0" />
+    </StackPanel>
+</UserControl>
