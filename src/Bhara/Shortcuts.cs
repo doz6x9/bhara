@@ -1,3 +1,8 @@
+using System.IO;
+using System.Runtime.InteropServices;
+using System.Runtime.InteropServices.ComTypes;
+using System.Text;
+
 namespace Bhara;
 
 /// <summary>
@@ -23,24 +28,52 @@ public static class Shortcuts
     public static void AddToStartMenu() => Create(StartMenuPath);
     public static void AddToDesktop() => Create(DesktopPath);
 
-    /// <summary>Creates (or updates) a shortcut to this bhara.exe, using its own icon.</summary>
+    /// <summary>
+    /// Creates (or updates) a shortcut to this bhara.exe, using its own icon.
+    /// Uses IShellLinkW: the simpler WScript.Shell can't save names or paths with Bangla letters.
+    /// </summary>
     private static void Create(string linkPath)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(linkPath)!);
-        var shellType = Type.GetTypeFromProgID("WScript.Shell") ?? throw new InvalidOperationException("WScript.Shell is not available.");
-        dynamic shell = Activator.CreateInstance(shellType)!;
+        var link = (IShellLinkW)new ShellLink();
         try
         {
-            dynamic link = shell.CreateShortcut(linkPath);
-            link.TargetPath = ExePath;
-            link.WorkingDirectory = Path.GetDirectoryName(ExePath);
-            link.IconLocation = ExePath + ",0";
-            link.Description = "ভাড়াটিয়া ও ভাড়ার হিসাব";
-            link.Save();
+            link.SetPath(ExePath);
+            link.SetWorkingDirectory(Path.GetDirectoryName(ExePath)!);
+            link.SetIconLocation(ExePath, 0);
+            link.SetDescription("ভাড়াটিয়া ও ভাড়ার হিসাব");
+            ((IPersistFile)link).Save(linkPath, true);
         }
         finally
         {
-            System.Runtime.InteropServices.Marshal.FinalReleaseComObject(shell);
+            Marshal.FinalReleaseComObject(link);
         }
+    }
+
+    [ComImport, Guid("00021401-0000-0000-C000-000000000046")]
+    private class ShellLink;
+
+    // The method order must match Windows' own definition, so unused methods are listed too.
+    [ComImport, InterfaceType(ComInterfaceType.InterfaceIsIUnknown), Guid("000214F9-0000-0000-C000-000000000046")]
+    private interface IShellLinkW
+    {
+        void GetPath([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder file, int max, IntPtr findData, uint flags);
+        void GetIDList(out IntPtr idList);
+        void SetIDList(IntPtr idList);
+        void GetDescription([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder name, int max);
+        void SetDescription([MarshalAs(UnmanagedType.LPWStr)] string name);
+        void GetWorkingDirectory([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder dir, int max);
+        void SetWorkingDirectory([MarshalAs(UnmanagedType.LPWStr)] string dir);
+        void GetArguments([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder args, int max);
+        void SetArguments([MarshalAs(UnmanagedType.LPWStr)] string args);
+        void GetHotkey(out short hotkey);
+        void SetHotkey(short hotkey);
+        void GetShowCmd(out int showCmd);
+        void SetShowCmd(int showCmd);
+        void GetIconLocation([Out, MarshalAs(UnmanagedType.LPWStr)] StringBuilder iconPath, int max, out int index);
+        void SetIconLocation([MarshalAs(UnmanagedType.LPWStr)] string iconPath, int index);
+        void SetRelativePath([MarshalAs(UnmanagedType.LPWStr)] string path, uint reserved);
+        void Resolve(IntPtr hwnd, uint flags);
+        void SetPath([MarshalAs(UnmanagedType.LPWStr)] string file);
     }
 }
