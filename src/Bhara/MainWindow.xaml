@@ -61,7 +61,7 @@
                 </TextBox.InputBindings>
             </TextBox>
 
-            <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
+            <StackPanel x:Name="CaptionButtons" Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
                 <Button Style="{StaticResource CaptionButton}" Content="&#xE921;" Click="OnMinimize" ToolTip="ছোট করুন" AutomationProperties.Name="ছোট করুন" WindowChrome.IsHitTestVisibleInChrome="True" />
                 <Button x:Name="MaxButton" Style="{StaticResource CaptionButton}" Content="&#xE922;" Click="OnMaximize" ToolTip="বড় করুন" AutomationProperties.Name="বড় করুন" WindowChrome.IsHitTestVisibleInChrome="True" />
                 <Button Style="{StaticResource CloseButton}" Content="&#xE8BB;" Click="OnClose" ToolTip="বন্ধ করুন" AutomationProperties.Name="প্রোগ্রাম বন্ধ করুন" WindowChrome.IsHitTestVisibleInChrome="True" />

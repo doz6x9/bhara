@@ -68,7 +68,11 @@ public static class Backdrop
 
             if (GetUseMica(window) && MicaSupported)
             {
-                if (WindowChrome.GetWindowChrome(window) is { } chrome) chrome.GlassFrameThickness = new Thickness(-1);
+                if (WindowChrome.GetWindowChrome(window) is { } chrome)
+                {
+                    chrome.GlassFrameThickness = new Thickness(-1);
+                    chrome.UseAeroCaptionButtons = true;   // Windows' own min/max/close (with Snap Layouts) work over the glass
+                }
                 var margins = new Margins { Left = -1, Right = -1, Top = -1, Bottom = -1 };
                 DwmExtendFrameIntoClientArea(hwnd, ref margins);
                 if (HwndSource.FromHwnd(hwnd)?.CompositionTarget is { } target) target.BackgroundColor = Colors.Transparent;
@@ -78,9 +82,6 @@ public static class Backdrop
                 DwmSetWindowAttribute(hwnd, DwmwaCaptionColor, ref none, sizeof(int));
                 var border = DwmColorDefault;
                 DwmSetWindowAttribute(hwnd, DwmwaBorderColor, ref border, sizeof(int));
-                // With the glass extended over the whole window Windows would also draw its own
-                // minimise/maximise/close buttons under ours; the app draws its own, so hide Windows' copies.
-                SetWindowLong(hwnd, GwlStyle, GetWindowLong(hwnd, GwlStyle) & ~WsSysMenu);
                 var mica = BackdropMica;
                 DwmSetWindowAttribute(hwnd, DwmwaSystemBackdropType, ref mica, sizeof(int));
             }

@@ -27,6 +27,14 @@ public partial class MainWindow : Window
             };
         };
         StateChanged += (_, _) => UpdateMaximized();
+
+        // On Windows 11 the glass shows Windows' own caption buttons (with Snap Layouts), so hide ours
+        // and leave room for them. On Windows 10 our buttons stay.
+        if (Backdrop.MicaSupported)
+        {
+            CaptionButtons.Visibility = Visibility.Collapsed;
+            SearchBox.Margin = new Thickness(0, 0, 150, 0);
+        }
         SourceInitialized += (_, _) => HwndSource.FromHwnd(new WindowInteropHelper(this).Handle)?.AddHook(WndProc);
     }
 
@@ -43,6 +51,7 @@ public partial class MainWindow : Window
     {
         var max = WindowState == WindowState.Maximized;
         Root.Margin = max ? new Thickness(7) : new Thickness(0);
+        if (CaptionButtons.Visibility != Visibility.Visible) return;
         MaxButton.Content = max ? "" : "";
         MaxButton.ToolTip = max ? "আগের আকারে" : "বড় করুন";
     }
