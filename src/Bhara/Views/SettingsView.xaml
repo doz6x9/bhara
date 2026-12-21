@@ -60,6 +60,32 @@
             <Button Content="সংরক্ষণ" Command="{Binding SaveCommand}" Padding="28,8" />
         </StackPanel>
 
+        <!-- Start menu and desktop shortcuts -->
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBlock Text="স্টার্ট মেনু ও ডেস্কটপ" Style="{StaticResource SectionTitle}" />
+                <TextBlock Text="{Binding ShortcutInfo}" TextWrapping="Wrap" />
+                <WrapPanel Margin="0,14,0,0">
+                    <Button Command="{Binding AddToStartMenuCommand}" Margin="0,0,8,8" AutomationProperties.Name="স্টার্ট মেনুতে যোগ করুন">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE718;" Style="{StaticResource Icon}" FontSize="14" Margin="0,0,8,0" />
+                            <TextBlock Text="স্টার্ট মেনুতে যোগ করুন" />
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding AddToDesktopCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,8,8" AutomationProperties.Name="ডেস্কটপে শর্টকাট">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE8FC;" Style="{StaticResource Icon}" FontSize="14" Margin="0,0,8,0" />
+                            <TextBlock Text="ডেস্কটপে শর্টকাট" />
+                        </StackPanel>
+                    </Button>
+                </WrapPanel>
+                <TextBlock Style="{StaticResource Muted}" Margin="0,4,0,0">
+                    Windows কোনো প্রোগ্রামকে নিজে নিজে "Pin to Start" করতে দেয় না। যোগ করার পর স্টার্ট মেনুর "All apps"-এ "ভাড়ার হিসাব"-এ ডান-ক্লিক করে "Pin to Start" চাপুন।
+                    প্রোগ্রামের ফোল্ডার সরালে বোতামটি আবার চাপুন।
+                </TextBlock>
+            </StackPanel>
+        </Border>
+
         <Border Style="{StaticResource Card}">
             <StackPanel>
                 <TextBlock Text="ফাইল ও ব্যাকআপ" Style="{StaticResource SectionTitle}" />

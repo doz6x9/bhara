@@ -26,6 +26,32 @@ public sealed partial class SettingsViewModel(AppServices services, bool firstRu
     [ObservableProperty] private string excelPath = "";
     [ObservableProperty] private string backupInfo = "";
     [ObservableProperty] private string documentsInfo = "";
+    [ObservableProperty] private string shortcutInfo = "";
+
+    private void RefreshShortcutInfo()
+    {
+        var start = Shortcuts.InStartMenu ? "স্টার্ট মেনুতে আছে ✓" : "এখনো স্টার্ট মেনুতে নেই";
+        var desk = Shortcuts.OnDesktop ? "ডেস্কটপে শর্টকাট আছে ✓" : "ডেস্কটপে শর্টকাট নেই";
+        ShortcutInfo = $"{start}   ·   {desk}";
+    }
+
+    /// <summary>Adds "ভাড়ার হিসাব" to the Start menu (All apps and search); the user then pins it with a right-click.</summary>
+    [RelayCommand]
+    private void AddToStartMenu()
+    {
+        if (!Main.TryRun(Shortcuts.AddToStartMenu)) return;
+        RefreshShortcutInfo();
+        Main.SetStatus("স্টার্ট মেনুতে যোগ করা হয়েছে।");
+        Dialogs.Info("\"ভাড়ার হিসাব\" স্টার্ট মেনুতে যোগ করা হয়েছে।\n\nস্টার্ট মেনুর উপরে পিন করতে: Start → All apps → \"ভাড়ার হিসাব\"-এ ডান-ক্লিক → Pin to Start।\nস্টার্টে \"ভাড়ার\" লিখে খুঁজলেও পাবেন।");
+    }
+
+    [RelayCommand]
+    private void AddToDesktop()
+    {
+        if (!Main.TryRun(Shortcuts.AddToDesktop)) return;
+        RefreshShortcutInfo();
+        Main.SetStatus("ডেস্কটপে শর্টকাট তৈরি হয়েছে।");
+    }
 
     public string Placeholders { get; } = string.Join("   ", ContractFiller.Placeholders.Select(p => "{" + p + "}"));
 
@@ -38,6 +64,7 @@ public sealed partial class SettingsViewModel(AppServices services, bool firstRu
         HouseAddress = book.Settings.HouseAddress;
         ContractText = string.Join(Environment.NewLine + Environment.NewLine, ContractFiller.Paragraphs(book));
         RefreshInfo();
+        RefreshShortcutInfo();
     }
 
     private void RefreshInfo()
